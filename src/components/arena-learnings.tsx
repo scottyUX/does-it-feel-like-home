@@ -1,12 +1,25 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import type { ArenaPreferenceData } from "@/components/arena-preference";
 import type { SignalPage } from "@/components/country-signal-plots";
 
 type StudyHome = { set: string; is_home: number; origin: string; text_blocks?: number | null };
-type Props = { pages: SignalPage[]; study: StudyHome[]; tests: string; holdout: string; holdoutUnits: string };
+type Props = { pages: SignalPage[]; study: StudyHome[]; tests: string; holdout: string; holdoutUnits: string; promptLanguage: string; preference: ArenaPreferenceData | null; accessibility: { models: string; tests: string; rules: string } };
+type Status = "supported" | "not-supported" | "partly" | "first" | "untested" | "running";
 
-function testAccuracy(csv: string, prefix: string) {
-  const line = csv.split(/\r?\n/).find((row) => row.startsWith(prefix));
-  const value = line ? Number(line.split(",")[1]) : NaN;
-  return Number.isFinite(value) ? `${(value * 100).toFixed(0)}%` : "Unavailable";
+const statusLabels: Record<Status, string> = { supported: "Supported in this sample", "not-supported": "Not supported so far", partly: "Partly answered", first: "First evidence", untested: "Not tested yet", running: "In progress" };
+const round = (number: number) => Math.round(Number((number * 100).toFixed(6)));
+const percent = (value: string | number | undefined) => { const number = Number(value); return value !== undefined && value !== "" && Number.isFinite(number) ? `${round(number)}%` : "Unavailable"; };
+
+// Splits one CSV line, keeping commas inside double quotes.
+function cells(line: string) {
+  return (line.match(/("([^"]|"")*"|[^,]*)(,|$)/g) ?? []).slice(0, -1).map((cell) => cell.replace(/,$/, "").replace(/^"|"$/g, "").replaceAll('""', '"'));
+}
+function csvRows(csv: string) {
+  const [header, ...lines] = csv.trim().split(/\r?\n/);
+  if (!header) return [];
+  const keys = cells(header);
+  return lines.map((line) => Object.fromEntries(cells(line).map((cell, index) => [keys[index], cell])) as Record<string, string>);
 }
 function feature(pages: SignalPage[], key: string, origin: SignalPage["origin"]) {
   const values = pages.filter((page) => page.origin === origin).map((page) => page.values[key]).filter((value): value is number => typeof value === "number" && Number.isFinite(value));
@@ -18,40 +31,164 @@ function textBlocks(study: StudyHome[], origin: string) {
   const values = study.filter((page) => page.is_home && page.set === "spark" && page.origin === origin).map((page) => page.text_blocks).filter((value): value is number => typeof value === "number" && Number.isFinite(value));
   return values.length ? (values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(0) : "Unavailable";
 }
-
-const percent = (value: string | undefined) => { const number = Number(value); return value && Number.isFinite(number) ? `${Math.round(Number((number * 100).toFixed(6)))}%` : "Unavailable"; };
-// Rows of a CSV whose first columns contain no commas (as written by own_sites_holdout.py).
-function csvRows(csv: string) {
-  const [header, ...lines] = csv.trim().split(/\r?\n/);
-  if (!header) return [];
-  const keys = header.split(",");
-  return lines.map((line) => Object.fromEntries(line.split(",").map((cell, index) => [keys[index], cell])) as Record<string, string>);
-}
 const heldOutLabels: Record<string, string> = { "site type": "A site type (every model is still in training)", model: "A whole model", lab: "A whole lab" };
 
-export function ArenaLearnings({ pages, study, tests, holdout, holdoutUnits }: Props) {
+const repo = "https://github.com/scottyUX/does-it-feel-like-home";
+
+function Question({ id, number, status, question, answer, needed, children }: { id: string; number: string; status: Status; question: string; answer: ReactNode; needed: ReactNode; children?: ReactNode }) {
+  return <section className="paper-question" id={id.toLowerCase()}>
+    <h3><span className="paper-number">{number}</span>{question}</h3>
+    <p className="paper-meta"><span className="paper-rq">{id}</span><span className={`rq-status rq-${status}`}>{statusLabels[status]}</span></p>
+    <p className="paper-answer"><strong>Answer so far.</strong> {answer}</p>
+    {children}
+    <p className="paper-needed"><strong>What would settle it.</strong> {needed}</p>
+  </section>;
+}
+function Caption({ n, children }: { n: number; children: ReactNode }) {
+  return <p className="paper-caption"><strong>Table {n}.</strong> {children}</p>;
+}
+
+const pValue = (value: string | undefined) => { const number = Number(value); return value === undefined || value === "" || !Number.isFinite(number) ? "unavailable" : number < 0.001 ? "< 0.001" : `= ${number.toFixed(2)}`; };
+const ruleLabels: Record<string, string> = { "color-contrast": "Text contrast too low", "target-size": "Tap target too small", label: "Form field without a label", "select-name": "Dropdown without a name", "image-alt": "Image without alt text", "link-name": "Link without readable text", "button-name": "Button without readable text", region: "Content outside page landmarks", "landmark-one-main": "No main landmark", "heading-order": "Heading levels skipped", "page-has-heading-one": "No top-level heading" };
+
+export function ArenaLearnings({ pages, study, tests, holdout, holdoutUnits, promptLanguage, preference, accessibility }: Props) {
+  const a11yModels = csvRows(accessibility.models).sort((a, b) => Number(b.pages_with_no_wcag_failure) - Number(a.pages_with_no_wcag_failure));
+  const a11yTest = (question: string, measure: string) => csvRows(accessibility.tests).find((row) => row.question.startsWith(question) && row.measure === measure);
+  const a11yRules = csvRows(accessibility.rules).filter((row) => Number(row.all_pages) >= 0.1);
+  const modelsDiffer = a11yTest("Do the 10 models differ", "Share of pages with no WCAG failure");
+  const countryA11y = a11yTest("China vs US", "WCAG rules failed"), languageA11y = a11yTest("Chinese vs English prompt", "WCAG rules failed");
+  const a11yPages = a11yModels.reduce((sum, row) => sum + Number(row.home_pages), 0);
+  const cleanShare = a11yPages ? a11yModels.reduce((sum, row) => sum + Number(row.home_pages) * Number(row.pages_with_no_wcag_failure), 0) / a11yPages : NaN;
+  const contrast = csvRows(accessibility.rules).find((row) => row.rule === "color-contrast");
+  const a11yReady = a11yModels.length > 0 && modelsDiffer !== undefined;
+  const a11yStatus: Status = !a11yReady ? "running" : Number(modelsDiffer?.p) < 0.05 ? "supported" : "not-supported";
+  const shortModel = (name: string) => name.split("/")[1] ?? name;
+  const test = (prefix: string) => csvRows(tests).find((row) => row.test.startsWith(prefix));
+  const model = test("Which of 10 models"), labOfModel = test("Lab of an unseen model"), country = test("Country of an unseen lab");
   const all = csvRows(holdout).filter((row) => row.sites_used.startsWith("All"));
+  const allBy = (heldOut: string) => percent(all.find((row) => row.held_out === heldOut)?.balanced_accuracy);
   const studyOnly = csvRows(holdout).filter((row) => row.sites_used.startsWith("Study"));
   const studyBy = (heldOut: string) => percent(studyOnly.find((row) => row.held_out === heldOut)?.balanced_accuracy);
   const labRows = csvRows(holdoutUnits).filter((row) => row.sites_used.startsWith("All") && row.held_out === "lab").sort((a, b) => a.origin.localeCompare(b.origin) || Number(b.correct) - Number(a.correct));
-  const model = testAccuracy(tests, "Which of 10 models");
-  const country = testAccuracy(tests, "Country of an unseen lab");
-  const locationAvailable = pages.length > 0;
-  const hasCountryTest = tests.split(/\r?\n/).some((line) => line.startsWith("Country of an unseen lab"));
-  return <div className="learnings">
-    <div className="arena-compare-notice">Exploratory findings, not conclusions about people or all AI models. The studies use different prompts, samples and generation setups. Keyword checks and screenshot measurements still need validation.</div>
-    <article className="learning-feature"><span>MODEL IDENTITY</span><h2>Individual models leave recognizable traces</h2><p>Using 40 measured properties, a classifier identified which of 10 models generated a home page <strong>{model}</strong> of the time on held-out site types. Uniform random guessing among 10 models is 10%.</p><p>The result suggests model-specific patterns in this sample. It does not tell us which design features cause them, or establish that every model has a stable visual style.</p><small>198 home pages · 10 models · 6 labs · model identity measured on unseen site types.</small></article>
-    <article className="learning-section"><div className="learning-number">01</div><div><span>DEVELOPER LOCATION</span><h2>Telling China from the US gets close to guessing when the model or lab is new</h2><p>We scored the same China-versus-US classifier three ways on our 198 home pages. When every model is in the training data, recognizing a model is enough to get its country right. Holding out a whole model or lab removes that shortcut.</p>
-      {all.length > 0 ? <div className="learning-table-wrap"><table><thead><tr><th>Held out of training</th><th>Balanced accuracy</th><th>China-model pages correct</th><th>US-model pages correct</th></tr></thead><tbody>{all.map((row) => <tr key={row.held_out}><td>{heldOutLabels[row.held_out] ?? row.held_out}</td><td><strong>{percent(row.balanced_accuracy)}</strong></td><td>{percent(row.chinese_pages_correct)}</td><td>{percent(row.us_pages_correct)}</td></tr>)}</tbody></table></div> : <p>Hold-out results are unavailable.</p>}
-      <p className="learning-note">Balanced accuracy is the average of the two right-hand columns; 50% is guessing. On the 80 study sites alone (four models), accuracy is {studyBy("site type")} with a site type held out and {studyBy("model")} with a model held out.</p>
-      {labRows.length > 0 && <><p>With a lab held out, labs from the same country were not treated alike:</p><div className="learning-table-wrap"><table><thead><tr><th>Lab held out</th><th>Country</th><th>Its pages labeled correctly</th></tr></thead><tbody>{labRows.map((row) => <tr key={row.unit}><td>{row.unit}</td><td>{row.origin}</td><td>{percent(row.correct)} of {row.pages}</td></tr>)}</tbody></table></div></>}
-      <p>The lab hold-out result is <strong>{country} balanced accuracy</strong>{hasCountryTest ? ", exact permutation p = 0.067. With six labs and two of them in China there are only 15 ways to assign the countries, so 0.067 is the smallest p this test can give" : ""}. The same pattern appears on Arena sites, where the country of an unseen lab was predicted no better than a shuffled baseline.</p><p>Only six labs were tested, including two China-based labs. This shows that country cannot be established from these data. It does not show that country has no effect.</p></div></article>
-    <article className="learning-section"><div className="learning-number">02</div><div><span>LOCAL FEATURES</span><h2>Some models included more China-specific details</h2><p>Across our 198 measured home pages, the automatic text checks found these references more often in outputs from the selected China-based labs. These are site-weighted counts; prompts requested Chinese-language websites.</p>
-      {locationAvailable ? <div className="learning-table-wrap"><table><thead><tr><th>Detected text</th><th>China-developed models</th><th>US-developed models</th></tr></thead><tbody>{([["icp_record", "Registration-record reference"], ["wechat", "WeChat reference"], ["customer_service", "Customer-service reference"]] as const).map(([key, label]) => <tr key={key}><td>{label}</td><td>{feature(pages, key, "China")}</td><td>{feature(pages, key, "US")}</td></tr>)}</tbody></table></div> : <p>Local-feature results are unavailable.</p>}
-      <p className="learning-note">These are keyword matches, not proof that a service works or a registration is valid. They do not establish what the models know or what users prefer.</p></div></article>
-    <article className="learning-section"><div className="learning-number">03</div><div><span>TEXT AND DENSITY</span><h2>Our four-model study produced different amounts of text</h2><p>The selected China-developed models averaged <strong>{textBlocks(study, "China")} text blocks</strong> per home page; the selected US-developed models averaged <strong>{textBlocks(study, "US")}</strong>. This resembles the item-rich layouts discussed in <a href="https://ris.utwente.nl/ws/files/287498030/10.1109_procomm53155.2022.00023.pdf" target="_blank" rel="noreferrer">Li and colleagues’ review ↗</a>, but our HTML text-block count is a different measure.</p><small>80 Spark sites · four selected models · 40 home pages in each group. The two China-developed models are from the same lab.</small></div></article>
-    <article className="learning-section"><div className="learning-number">04</div><div><span>HOMOGENIZATION</span><h2>A question about shared visual patterns</h2><p><a href="https://arxiv.org/abs/2609.38183" target="_blank" rel="noreferrer">Boussioux and colleagues ↗</a> found visual concentration among 73 websites created using one tool. That motivates looking for shared patterns in our data, but our model-identity test does not show that our sites collapse into a few designs.</p><p>Our current similarity proxies compare a snapshot of screenshots. They cannot establish whether designs are becoming more homogeneous over time.</p></div></article>
-    <article className="learning-section"><div className="learning-number">05</div><div><span>TO TEST</span><h2>Does the starting setup change how much models differ?</h2><p>Our sites and Arena sites were produced in different environments, but their models, prompts and tasks also differ. We cannot isolate the effect of using HTML, CSS and JavaScript versus the Arena React-based setup from these data.</p><p>A controlled follow-up could run the same models and prompts with both starting setups, repeat generations and compare the resulting designs.</p></div></article>
-    <p className="learning-source">Sources: <a href="/arena/compare">our generated-site measures</a>, <a href="/arena/compare?data=arena">Arena measures</a>, and <a href="/arena/compare?data=comparison">the dataset and similarity comparison</a>. The feature counts include 80 sites from China-developed models and 118 from US-developed models, not the separate Arena sites.</p>
-  </div>;
+  const language = csvRows(promptLanguage).filter((row) => Number.isFinite(Number(row.p)));
+  const smallestP = language.length ? Math.min(...language.map((row) => Number(row.p))).toFixed(2) : null;
+  const votes = (preference?.signals ?? []).flatMap((signal) => signal.prompt === "all" && signal.p !== null && signal.share !== null ? [{ ...signal, p: signal.p, share: signal.share }] : []).sort((a, b) => a.p - b.p);
+  const clearVotes = votes.filter((signal) => signal.p < 0.05);
+  const topVote = votes[0];
+
+  const questions: { id: string; status: Status; question: string; short: ReactNode }[] = [
+    { id: "RQ1", status: "supported", question: "Do AI models leave a recognizable design signature in the websites they generate?", short: <>Yes: the right model out of 10 was picked {percent(model?.accuracy)} of the time (guessing is {percent(model?.chance)}).</> },
+    { id: "RQ2", status: "not-supported", question: "Is that signature shared by models from the same lab or country, or is it specific to each model?", short: <>Mostly specific to each model: country accuracy falls to {allBy("lab")} for a lab the classifier has not seen.</> },
+    { id: "RQ3", status: "partly", question: "Do models differ in how much they localize a site for a Chinese audience, and does the prompt language change that?", short: <>China-developed models added more local details; the prompt language made no detectable difference.</> },
+    { id: "RQ4", status: "first", question: "Which measurable design properties go with the site people prefer?", short: <>In Arena votes, busier first screens and longer pages won more often. Our own survey has not run.</> },
+    { id: "RQ5", status: "untested", question: "Can people in China tell which sites came from Chinese-developed models, and do those sites feel more familiar?", short: <>No data yet. This is what the survey is for.</> },
+    { id: "RQ6", status: a11yStatus, question: "Do models differ in the accessibility of the sites they generate?", short: a11yReady ? <>Yes, on automated checks: pages with no WCAG failure range from {percent(a11yModels.at(-1)?.pages_with_no_wcag_failure)} to {percent(a11yModels[0]?.pages_with_no_wcag_failure)} by model. Country does not explain it.</> : <>Automated checks are running on our sites and the Arena sites.</> },
+  ];
+  const q = (id: string) => ({ ...questions.find((item) => item.id === id)!, number: `2.${id.slice(2)}` });
+
+  return <article className="paper">
+    <nav className="paper-nav" aria-label="Project"><span>Does it feel like home?</span><div><Link href="/arena/compare?data=learned" aria-current="page">Findings</Link><Link href="/arena/compare">Data explorer</Link><Link href="/arena/ours">Generated sites</Link><a href={repo} target="_blank" rel="noreferrer">Code ↗</a></div></nav>
+
+    <header className="paper-header">
+      <p className="paper-kicker">Working notes · exploratory</p>
+      <h1>Does it feel like home?</h1>
+      <p className="paper-subtitle">Do websites built by Chinese and US AI models look different, and do people in China notice?</p>
+      <p className="paper-byline">The “Does it feel like home?” project · Updated December 2026 · Not peer reviewed</p>
+      <div className="paper-links"><a href={repo} target="_blank" rel="noreferrer">Code and data</a><a href={`${repo}/blob/main/research/README.md`} target="_blank" rel="noreferrer">Reproduce</a><a href={`${repo}/blob/main/research/preregistration/round2-country-signals.md`} target="_blank" rel="noreferrer">Pre-registration</a><Link href="/arena/compare">Data explorer</Link><Link href="/arena/ours">Browse the sites</Link></div>
+    </header>
+
+    <section className="paper-abstract" aria-labelledby="abstract-heading"><h2 id="abstract-heading">Summary</h2>
+      <p>AI models now write whole websites from a short brief. We ask whether models developed in China and in the US produce measurably different designs, and whether people in China notice. Ten open-weight models from six labs each built ten kinds of website from a Chinese and an English brief. We measured the {pages.length || 198} home pages on 40 properties and compared them with 406 sites from Arena WebDev battles, where a voter chose the site they preferred.</p>
+      <p>Individual models are recognizable from their designs: a classifier names the right one of ten {percent(model?.accuracy)} of the time, against {percent(model?.chance)} by guessing. That does not extend to country. Telling China from the US falls to {allBy("lab")} when the classifier meets a lab it has not seen, so these data do not support a shared national style. The China-developed models in our sample did include more China-specific details, and the prompt language made no detectable difference.{topVote ? <> In Arena votes, the site with more {topVote.label.toLowerCase()} won {percent(topVote.share)} of the time.</> : null}{a11yReady ? <> On automated accessibility checks, {percent(cleanShare)} of home pages had no WCAG failure, with large differences between models and none between countries.</> : null} A survey with participants in China is built but has not run.</p>
+      <p className="paper-warning">All results are exploratory. They come from six labs, two of them in China, and are not conclusions about people, cultures or all AI models.</p>
+    </section>
+
+    <nav className="paper-toc" aria-label="Contents"><ol><li><a href="#questions">Research questions</a></li><li><a href="#findings">Findings</a></li><li><a href="#open">Questions these data cannot answer</a></li><li><a href="#method">Data and method</a></li><li><a href="#limits">Limitations</a></li><li><a href="#references">References</a></li></ol></nav>
+
+    <section id="questions"><h2><span className="paper-number">1</span>Research questions</h2>
+      <p>Six questions organize the project. The status shows how far the current evidence goes for each.</p>
+      <ol className="paper-rq-list">{questions.map((item) => <li key={item.id}><a href={`#${item.id.toLowerCase()}`}><span className="paper-rq">{item.id}</span><span className="paper-rq-text"><strong>{item.question}</strong><span>{item.short}</span></span><span className={`rq-status rq-${item.status}`}>{statusLabels[item.status]}</span></a></li>)}</ol>
+    </section>
+
+    <section id="findings"><h2><span className="paper-number">2</span>Findings</h2>
+
+    <Question {...q("RQ1")} answer={<>Yes, in this sample. Using 40 measured properties, a classifier identified which of 10 models generated a home page <strong>{percent(model?.accuracy)}</strong> of the time on site types it had not seen. Guessing among 10 models gives {percent(model?.chance)}.</>}
+      needed={<>Several generations per model and brief, to show the signature is stable and not an accident of one run. Each brief was generated once.</>}>
+      <p>The result suggests model-specific patterns. It does not tell us which design features cause them.</p>
+    </Question>
+
+    <Question {...q("RQ2")} answer={<>So far it looks specific to each model. The lab of an unseen model was predicted {percent(labOfModel?.accuracy)} of the time (guessing is {percent(labOfModel?.chance)}), and telling China from the US gets close to guessing when the model or lab is new.</>}
+      needed={<>More labs per country. A <a href={`${repo}/blob/main/research/preregistration/round2-country-signals.md`} target="_blank" rel="noreferrer">pre-registered second round</a> with nine models from new labs has started but is not finished.</>}>
+      <p>We scored the same China-versus-US classifier three ways on our 198 home pages. When every model is in the training data, recognizing a model is enough to get its country right. Holding out a whole model or lab removes that shortcut (Table 1).</p>
+      {all.length > 0 ? <><Caption n={1}>Balanced accuracy of the China-versus-US classifier by what is held out of training. 50% is guessing.</Caption><div className="paper-table"><table><thead><tr><th>Held out of training</th><th>Balanced accuracy</th><th>China-model pages correct</th><th>US-model pages correct</th></tr></thead><tbody>{all.map((row) => <tr key={row.held_out}><td>{heldOutLabels[row.held_out] ?? row.held_out}</td><td><strong>{percent(row.balanced_accuracy)}</strong></td><td>{percent(row.chinese_pages_correct)}</td><td>{percent(row.us_pages_correct)}</td></tr>)}</tbody></table></div></> : <p>Hold-out results are unavailable.</p>}
+      <p>On the 80 study sites alone (four models), accuracy is {studyBy("site type")} with a site type held out and {studyBy("model")} with a model held out. With a lab held out, labs from the same country were not treated alike (Table 2).</p>
+      {labRows.length > 0 && <><Caption n={2}>Share of each lab’s home pages given the right country when that lab is held out of training.</Caption><div className="paper-table"><table><thead><tr><th>Lab held out</th><th>Country</th><th>Pages labeled correctly</th></tr></thead><tbody>{labRows.map((row) => <tr key={row.unit}><td>{row.unit}</td><td>{row.origin}</td><td>{percent(row.correct)} of {row.pages}</td></tr>)}</tbody></table></div></>}
+      <p>The lab hold-out result is {percent(country?.accuracy)} balanced accuracy{country ? " (exact permutation p = 0.067). With six labs and two of them in China there are only 15 ways to assign the countries, so 0.067 is the smallest p this test can give" : ""}. The same pattern appears on Arena sites, where the country of an unseen lab was predicted no better than a shuffled baseline. This shows that country cannot be established from these data. It does not show that country has no effect.</p>
+    </Question>
+
+    <Question {...q("RQ3")} answer={<>Partly. The automatic text checks found China-specific details more often in sites from the China-developed models. Asking in Chinese instead of English did not measurably change them.</>}
+      needed={<>A hand-labeled sample to confirm the keyword checks find what they claim to, and more than two China-based labs.</>}>
+      {pages.length > 0 ? <><Caption n={3}>Home pages containing each kind of text, by where the model’s lab is based. Keyword matches over 198 home pages; four China-developed models from two labs.</Caption><div className="paper-table"><table><thead><tr><th>Detected text</th><th>China-developed models</th><th>US-developed models</th></tr></thead><tbody>{([["icp_record", "Registration-record reference"], ["wechat", "WeChat reference"], ["customer_service", "Customer-service reference"]] as const).map(([key, label]) => <tr key={key}><td>{label}</td><td>{feature(pages, key, "China")}</td><td>{feature(pages, key, "US")}</td></tr>)}</tbody></table></div></> : <p>Local-feature results are unavailable.</p>}
+      <p>A match is not proof that a service works or a registration is valid.</p>
+      {smallestP && <p><strong>Prompt language.</strong> Within each model we compared the Chinese-prompt and English-prompt site of the same type. None of {language.length} local-feature measures differed (smallest p = {smallestP}). With 10 models this test can miss a real effect, so it means no effect was detected, not that there is none.</p>}
+      <p><strong>Text density.</strong> In the four-model study set, the China-developed models averaged {textBlocks(study, "China")} text blocks per home page and the US-developed models {textBlocks(study, "US")}. This resembles the item-rich layouts described by Li et al. [1], but the two China-developed models are from one lab and our text-block count is a different measure.</p>
+    </Question>
+
+    <Question {...q("RQ4")} answer={votes.length ? <>First evidence from Arena votes only. {clearVotes.length ? <>The site with the higher value won more often for: {clearVotes.map((signal) => signal.label.toLowerCase()).join(", ")}.</> : <>No signal clearly predicted the winner.</>}</> : <>Arena vote results are unavailable.</>}
+      needed={<>Our own survey, where participants in China compare pairs of our generated sites. Arena voters choose their own prompts and we do not know where they are.</>}>
+      {votes.length > 0 && <><Caption n={4}>How often the site with the higher value won, in {preference?.decided_battles} Arena WebDev battles [3] between a US and a Chinese model with a decided vote.</Caption><div className="paper-table"><table><thead><tr><th>Signal</th><th>Battles where the sites differ</th><th>Higher value won</th><th>p against 50%</th></tr></thead><tbody>{votes.map((signal) => <tr key={signal.key}><td>{signal.label}</td><td>{signal.battles}</td><td>{percent(signal.share)}</td><td>{signal.p < 0.001 ? "< 0.001" : signal.p.toFixed(3)}</td></tr>)}</tbody></table></div>
+      <p>Battles reuse the same models, so they are not independent and the p values are optimistic. The five signals were chosen on our own sites, not on Arena.</p></>}
+    </Question>
+
+    <Question {...q("RQ5")} answer={<>No data yet.</>} needed={<>Running the survey. It is built and in testing.</>}>
+      <p>For each pair of websites, participants say which they prefer, how much each looks like the websites they use in China, and which they think a Chinese AI tool made. They can also mark the parts of a page that drove their answer.</p>
+    </Question>
+
+    <Question {...q("RQ6")} answer={a11yReady ? <>Yes, on automated checks, and the difference follows the individual model, not the country of its lab. The share of home pages with no WCAG failure runs from <strong>{percent(a11yModels.at(-1)?.pages_with_no_wcag_failure)}</strong> to <strong>{percent(a11yModels[0]?.pages_with_no_wcag_failure)}</strong> across the ten models (permutation p {pValue(modelsDiffer?.p)}).</> : <>Not available yet.</>}
+      needed={<>Testing a sample by hand with a keyboard and a screen reader, because automated checks find only part of what makes a site accessible. The same checks are still running on the Arena sites.</>}>
+      {a11yReady && <>
+        <p>We ran the axe-core checker on every home page, using its rules for WCAG 2 levels A and AA. Across all {a11yPages} pages, {percent(cleanShare)} had no WCAG failure (Table 5).</p>
+        <Caption n={5}>Automated accessibility results per model, averaged over its home pages. Ordered by the share of pages with no WCAG failure.</Caption>
+        <div className="paper-table"><table><thead><tr><th>Model</th><th>Lab country</th><th>Pages with no WCAG failure</th><th>WCAG rules failed per page</th><th>Failing elements per page</th></tr></thead><tbody>{a11yModels.map((row) => <tr key={row.model}><td>{shortModel(row.model)}</td><td>{row.origin}</td><td><strong>{percent(row.pages_with_no_wcag_failure)}</strong></td><td>{Number(row.wcag_rules_failed).toFixed(2)}</td><td>{Number(row.wcag_elements_failed).toFixed(1)}</td></tr>)}</tbody></table></div>
+        <p><strong>Country and prompt language.</strong> The models at the top and the bottom of Table 5 are both from China-based labs. Comparing the four China-developed with the six US-developed models gives no clear difference in WCAG rules failed (exact p {pValue(countryA11y?.p)}), and neither does asking in Chinese instead of English (p {pValue(languageA11y?.p)}).</p>
+        {a11yRules.length > 0 && <><p><strong>What fails.</strong> {contrast ? <>Low text contrast is the one common WCAG failure, on {percent(contrast.all_pages)} of pages and in every model. </> : null}The other frequent problems are page structure, which axe lists as best practice and not as a WCAG requirement (Table 6).</p>
+        <Caption n={6}>Checks that fail on at least one home page in ten.</Caption>
+        <div className="paper-table"><table><thead><tr><th>Check</th><th>Kind</th><th>All pages</th><th>China-developed models</th><th>US-developed models</th></tr></thead><tbody>{a11yRules.map((row) => <tr key={row.rule}><td>{ruleLabels[row.rule] ?? row.rule}</td><td>{row.kind}</td><td><strong>{percent(row.all_pages)}</strong></td><td>{percent(row.china_model_pages)}</td><td>{percent(row.us_model_pages)}</td></tr>)}</tbody></table></div></>}
+        <p>A page with no automated failure is not thereby accessible. Text placed over images is often left undecided by the checker, so the real share of contrast problems is likely higher.</p>
+      </>}
+    </Question>
+    </section>
+
+    <section id="open"><h2><span className="paper-number">3</span>Questions these data cannot answer</h2>
+      <p><strong>Are AI-generated designs becoming more alike?</strong> Boussioux et al. [2] found visual concentration among 73 websites made with one tool. Our similarity scores compare one snapshot of screenshots, so they cannot show a change over time.</p>
+      <p><strong>Does the starting setup change how much models differ?</strong> Our sites are plain HTML, CSS and JavaScript; Arena sites start from a React template. Models, prompts and tasks differ too, so the effect of the setup cannot be separated. A follow-up could run the same models and prompts in both setups.</p>
+    </section>
+
+    <section id="method"><h2><span className="paper-number">4</span>Data and method</h2>
+      <p><strong>Generated sites.</strong> Ten open-weight models from six labs (Alibaba and Zhipu in China; Google, Meta, NVIDIA and OpenAI in the US) were run locally. Each was given ten site briefs, such as a bank, a clothing shop and a news site, once in Chinese and once in English, and generated each site once. Two sites did not complete, leaving 198 home pages.</p>
+      <p><strong>Measures.</strong> Every page was opened in a headless browser at 1440 by 900 pixels with network access blocked. We recorded 40 properties: page structure (elements, links, navigation, text), first-screen screenshot measures (color, visual complexity) and local features found by keyword (prices in yuan, WeChat, registration lines). The <Link href="/arena/compare">data explorer</Link> lists how each is calculated.</p>
+      <p><strong>Arena sites.</strong> From the public Arena WebDev preference data [3] we took battles between one US-developed and one China-developed model, 102 with Chinese prompts and 102 with English prompts, and rendered both sides of each with the same measures.</p>
+      <p><strong>Analysis.</strong> Classifiers are logistic regressions on standardized measures. Tests treat the model, not the page, as the unit and use exact permutation tests where the number of models allows. The script behind each number is listed in the <a href={`${repo}/blob/main/research/README.md`} target="_blank" rel="noreferrer">reproduction guide</a>.</p>
+    </section>
+
+    <section id="limits"><h2><span className="paper-number">5</span>Limitations</h2>
+      <ul>
+        <li>Six labs, two of them in China. Country and lab cannot be separated with so few.</li>
+        <li>Each brief was generated once per model, so run-to-run variation is unknown.</li>
+        <li>The local-feature checks are keyword matches that have not been validated by hand.</li>
+        <li>Screenshot measures have not been checked against human judgments.</li>
+        <li>Accessibility results are automated checks of each page as first loaded, at desktop size only.</li>
+        <li>Our sites and the Arena sites differ in prompts, models and setup, so they are not a controlled comparison.</li>
+        <li>“China” and “US” describe where the lab that built a model is based, not users or cultural identity.</li>
+      </ul>
+    </section>
+
+    <section id="references"><h2><span className="paper-number">6</span>References</h2>
+      <ol className="paper-references">
+        <li>Li, Karreman and de Jong (2022). Literature review of cross-cultural website design. <a href="https://ris.utwente.nl/ws/files/287498030/10.1109_procomm53155.2022.00023.pdf" target="_blank" rel="noreferrer">IEEE ProComm ↗</a></li>
+        <li>Boussioux and colleagues. Visual concentration in websites created with one AI tool. <a href="https://arxiv.org/abs/2609.38183" target="_blank" rel="noreferrer">arXiv:2609.38183 ↗</a></li>
+        <li>LMArena. Arena WebDev Preferences dataset. <a href="https://huggingface.co/datasets/lmarena-ai/arena-webdev-preferences" target="_blank" rel="noreferrer">Hugging Face ↗</a></li>
+      </ol>
+    </section>
+  </article>;
 }

@@ -4,6 +4,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends chromium ca-cer
 WORKDIR /opt/arena
 COPY package.json ./
 RUN npm install --ignore-scripts --no-audit --no-fund
-COPY render.mjs measurements.mjs page-measures.js ./
+COPY render.mjs measurements.mjs page-measures.js axe-run.js ./
 USER node
 ENTRYPOINT ["node", "/opt/arena/render.mjs"]
