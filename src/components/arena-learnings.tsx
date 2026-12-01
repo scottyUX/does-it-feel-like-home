@@ -1,7 +1,7 @@
 import type { SignalPage } from "@/components/country-signal-plots";
 
 type StudyHome = { set: string; is_home: number; origin: string; text_blocks?: number | null };
-type Props = { pages: SignalPage[]; study: StudyHome[]; tests: string };
+type Props = { pages: SignalPage[]; study: StudyHome[]; tests: string; holdout: string; holdoutUnits: string };
 
 function testAccuracy(csv: string, prefix: string) {
   const line = csv.split(/\r?\n/).find((row) => row.startsWith(prefix));
@@ -19,7 +19,21 @@ function textBlocks(study: StudyHome[], origin: string) {
   return values.length ? (values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(0) : "Unavailable";
 }
 
-export function ArenaLearnings({ pages, study, tests }: Props) {
+const percent = (value: string | undefined) => { const number = Number(value); return value && Number.isFinite(number) ? `${Math.round(Number((number * 100).toFixed(6)))}%` : "Unavailable"; };
+// Rows of a CSV whose first columns contain no commas (as written by own_sites_holdout.py).
+function csvRows(csv: string) {
+  const [header, ...lines] = csv.trim().split(/\r?\n/);
+  if (!header) return [];
+  const keys = header.split(",");
+  return lines.map((line) => Object.fromEntries(line.split(",").map((cell, index) => [keys[index], cell])) as Record<string, string>);
+}
+const heldOutLabels: Record<string, string> = { "site type": "A site type (every model is still in training)", model: "A whole model", lab: "A whole lab" };
+
+export function ArenaLearnings({ pages, study, tests, holdout, holdoutUnits }: Props) {
+  const all = csvRows(holdout).filter((row) => row.sites_used.startsWith("All"));
+  const studyOnly = csvRows(holdout).filter((row) => row.sites_used.startsWith("Study"));
+  const studyBy = (heldOut: string) => percent(studyOnly.find((row) => row.held_out === heldOut)?.balanced_accuracy);
+  const labRows = csvRows(holdoutUnits).filter((row) => row.sites_used.startsWith("All") && row.held_out === "lab").sort((a, b) => a.origin.localeCompare(b.origin) || Number(b.correct) - Number(a.correct));
   const model = testAccuracy(tests, "Which of 10 models");
   const country = testAccuracy(tests, "Country of an unseen lab");
   const locationAvailable = pages.length > 0;
@@ -27,7 +41,11 @@ export function ArenaLearnings({ pages, study, tests }: Props) {
   return <div className="learnings">
     <div className="arena-compare-notice">Exploratory findings, not conclusions about people or all AI models. The studies use different prompts, samples and generation setups. Keyword checks and screenshot measurements still need validation.</div>
     <article className="learning-feature"><span>MODEL IDENTITY</span><h2>Individual models leave recognizable traces</h2><p>Using 40 measured properties, a classifier identified which of 10 models generated a home page <strong>{model}</strong> of the time on held-out site types. Uniform random guessing among 10 models is 10%.</p><p>The result suggests model-specific patterns in this sample. It does not tell us which design features cause them, or establish that every model has a stable visual style.</p><small>198 home pages · 10 models · 6 labs · model identity measured on unseen site types.</small></article>
-    <article className="learning-section"><div className="learning-number">01</div><div><span>DEVELOPER LOCATION</span><h2>Country was harder to predict for an unseen lab</h2><p>A separate test achieved <strong>{country} balanced accuracy</strong> when holding out a lab, compared with a 50% random-guess reference{hasCountryTest ? " (exact permutation p = 0.067)" : ""}. The identity and country tests have different tasks and scoring, so their percentages do not directly measure whether country matters less.</p><p>Only six labs were tested, including two China-based labs. This does not establish that country has no effect or that the result generalizes to other labs.</p></div></article>
+    <article className="learning-section"><div className="learning-number">01</div><div><span>DEVELOPER LOCATION</span><h2>Telling China from the US gets close to guessing when the model or lab is new</h2><p>We scored the same China-versus-US classifier three ways on our 198 home pages. When every model is in the training data, recognizing a model is enough to get its country right. Holding out a whole model or lab removes that shortcut.</p>
+      {all.length > 0 ? <div className="learning-table-wrap"><table><thead><tr><th>Held out of training</th><th>Balanced accuracy</th><th>China-model pages correct</th><th>US-model pages correct</th></tr></thead><tbody>{all.map((row) => <tr key={row.held_out}><td>{heldOutLabels[row.held_out] ?? row.held_out}</td><td><strong>{percent(row.balanced_accuracy)}</strong></td><td>{percent(row.chinese_pages_correct)}</td><td>{percent(row.us_pages_correct)}</td></tr>)}</tbody></table></div> : <p>Hold-out results are unavailable.</p>}
+      <p className="learning-note">Balanced accuracy is the average of the two right-hand columns; 50% is guessing. On the 80 study sites alone (four models), accuracy is {studyBy("site type")} with a site type held out and {studyBy("model")} with a model held out.</p>
+      {labRows.length > 0 && <><p>With a lab held out, labs from the same country were not treated alike:</p><div className="learning-table-wrap"><table><thead><tr><th>Lab held out</th><th>Country</th><th>Its pages labeled correctly</th></tr></thead><tbody>{labRows.map((row) => <tr key={row.unit}><td>{row.unit}</td><td>{row.origin}</td><td>{percent(row.correct)} of {row.pages}</td></tr>)}</tbody></table></div></>}
+      <p>The lab hold-out result is <strong>{country} balanced accuracy</strong>{hasCountryTest ? ", exact permutation p = 0.067. With six labs and two of them in China there are only 15 ways to assign the countries, so 0.067 is the smallest p this test can give" : ""}. The same pattern appears on Arena sites, where the country of an unseen lab was predicted no better than a shuffled baseline.</p><p>Only six labs were tested, including two China-based labs. This shows that country cannot be established from these data. It does not show that country has no effect.</p></div></article>
     <article className="learning-section"><div className="learning-number">02</div><div><span>LOCAL FEATURES</span><h2>Some models included more China-specific details</h2><p>Across our 198 measured home pages, the automatic text checks found these references more often in outputs from the selected China-based labs. These are site-weighted counts; prompts requested Chinese-language websites.</p>
       {locationAvailable ? <div className="learning-table-wrap"><table><thead><tr><th>Detected text</th><th>China-developed models</th><th>US-developed models</th></tr></thead><tbody>{([["icp_record", "Registration-record reference"], ["wechat", "WeChat reference"], ["customer_service", "Customer-service reference"]] as const).map(([key, label]) => <tr key={key}><td>{label}</td><td>{feature(pages, key, "China")}</td><td>{feature(pages, key, "US")}</td></tr>)}</tbody></table></div> : <p>Local-feature results are unavailable.</p>}
       <p className="learning-note">These are keyword matches, not proof that a service works or a registration is valid. They do not establish what the models know or what users prefer.</p></div></article>

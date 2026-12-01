@@ -23,12 +23,15 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
   const selected = (await searchParams).data;
   const tab = selected === "arena" ? "arena" : selected === "comparison" ? "comparison" : selected === "learned" ? "learned" : "ours";
   if (tab === "learned") {
-    const [pages, study, tests] = await Promise.all([
+    const [pages, study, tests, holdout, holdoutUnits] = await Promise.all([
       readOurs().then((value) => JSON.parse(value) as SignalPage[]).catch(() => [] as SignalPage[]),
       readFile(path.join(process.cwd(), "research/results/study/pages.json"), "utf8").then((value) => JSON.parse(value)).catch(() => []),
       readFile(path.join(process.cwd(), "research/results/tables/new-labs/lab_country_tests.csv"), "utf8").catch(() => ""),
+      // Both written by research/analysis/own_sites_holdout.py.
+      readFile(path.join(process.cwd(), "research/results/tables/new-labs/own_sites_holdout.csv"), "utf8").catch(() => ""),
+      readFile(path.join(process.cwd(), "research/results/tables/new-labs/own_sites_holdout_by_unit.csv"), "utf8").catch(() => ""),
     ]);
-    return <main className="arena-dashboard arena-compare-page"><Link href="/arena" className="arena-compare-back">← Back</Link><div className="arena-compare-heading"><p className="arena-eyebrow">RESEARCH NOTES</p><h1>What we’ve learned so far</h1><p>Early observations from our generated websites and Arena.</p></div><nav className="data-tabs" aria-label="Data set">{tabs.map((item) => <Link key={item.key} href={item.key === "ours" ? "/arena/compare" : `/arena/compare?data=${item.key}`} aria-current={item.key === tab ? "page" : undefined}>{item.label}</Link>)}</nav><ArenaLearnings pages={pages} study={study} tests={tests} /></main>;
+    return <main className="arena-dashboard arena-compare-page"><Link href="/arena" className="arena-compare-back">← Back</Link><div className="arena-compare-heading"><p className="arena-eyebrow">RESEARCH NOTES</p><h1>What we’ve learned so far</h1><p>Early observations from our generated websites and Arena.</p></div><nav className="data-tabs" aria-label="Data set">{tabs.map((item) => <Link key={item.key} href={item.key === "ours" ? "/arena/compare" : `/arena/compare?data=${item.key}`} aria-current={item.key === tab ? "page" : undefined}>{item.label}</Link>)}</nav><ArenaLearnings pages={pages} study={study} tests={tests} holdout={holdout} holdoutUnits={holdoutUnits} /></main>;
   }
   if (tab === "comparison") {
     const rows = await readFile(path.join(process.cwd(), "research/results/tables/dataset-comparison.json"), "utf8").then((value) => JSON.parse(value) as ComparisonRow[]).catch(() => [] as ComparisonRow[]);
