@@ -15,6 +15,8 @@ Tests, unit = the model (mean over its home pages), as in country_signals_explor
   China vs US: exact two-sided permutation over the 210 ways to call 4 of the 10 models Chinese.
   Prompt language: Chinese-prompt page minus English-prompt page of the same model and site type; exact sign-flip
   over the 10 models (1,024 assignments), two-sided.
+The models-differ test is the one place where the page is the unit: model labels are shuffled across the 198 pages
+(20,000 draws, seed 2026) and the spread of the model means is compared; "difference" there is highest minus lowest model mean.
 Writes research/results/tables/accessibility_models.csv, accessibility_rules.csv and accessibility_tests.csv.
 Automated checks cover only part of accessibility; a page with no failures is not thereby accessible.
 """
@@ -72,7 +74,21 @@ def exact_sign(diffs):
     return observed, float(np.mean(np.abs(null) >= abs(observed) - 1e-12))
 
 
+def between_models(values, labels, draws=20000):
+    """Permutation p for 'the models differ': spread of the model means against the same spread with pages reassigned at random."""
+    values = np.array(values, float); labels = np.array(labels); rng = np.random.default_rng(2026)
+    spread = lambda lab: float(sum((lab == m).sum() * (values[lab == m].mean() - values.mean()) ** 2 for m in MODELS))
+    observed = spread(labels)
+    return observed, float((sum(spread(rng.permutation(labels)) >= observed - 1e-12 for _ in range(draws)) + 1) / (draws + 1))
+
+
 tests = []
+for key, label in [("wcag_rules_failed", "WCAG rules failed"), ("wcag_elements_failed", "Elements failing a WCAG rule"), ("clean", "Share of pages with no WCAG failure")]:
+    values = [float(r["wcag_rules_failed"] == 0) if key == "clean" else r[key] for r in home]
+    means = [float(np.mean([v for v, r in zip(values, home) if r["model"] == m])) for m in MODELS]
+    _, p = between_models(values, [r["model"] for r in home])
+    tests.append({"question": "Do the 10 models differ", "measure": label, "chinese_models": "", "us_models": "",
+                  "difference": round(max(means) - min(means), 3), "p": round(p, 4), "units": len(home)})
 for key, label in METRICS + [("pages_with_no_wcag_failure", "Share of pages with no WCAG failure")]:
     per_model = [next(r for r in model_rows if r["model"] == m)[key] for m in MODELS]
     diff, p = exact_origin(per_model)

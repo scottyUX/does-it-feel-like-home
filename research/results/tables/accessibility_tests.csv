@@ -1,4 +1,7 @@
 question,measure,chinese_models,us_models,difference,p,units
+Do the 10 models differ,WCAG rules failed,,,0.95,0.0,198
+Do the 10 models differ,Elements failing a WCAG rule,,,18.2,0.0,198
+Do the 10 models differ,Share of pages with no WCAG failure,,,0.8,0.0,198
 China vs US models,WCAG rules failed,0.887,0.687,0.2,0.3286,10
 China vs US models,Elements failing a WCAG rule,7.463,2.563,4.9,0.0714,10
 China vs US models,Serious or critical WCAG rules failed,0.887,0.687,0.2,0.3286,10

@@ -23,7 +23,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
   const selected = (await searchParams).data;
   const tab = selected === "arena" ? "arena" : selected === "comparison" ? "comparison" : selected === "learned" ? "learned" : "ours";
   if (tab === "learned") {
-    const [pages, study, tests, holdout, holdoutUnits, promptLanguage, preference] = await Promise.all([
+    const [pages, study, tests, holdout, holdoutUnits, promptLanguage, preference, a11yModels, a11yTests, a11yRules] = await Promise.all([
       readOurs().then((value) => JSON.parse(value) as SignalPage[]).catch(() => [] as SignalPage[]),
       readFile(path.join(process.cwd(), "research/results/study/pages.json"), "utf8").then((value) => JSON.parse(value)).catch(() => []),
       readFile(path.join(process.cwd(), "research/results/tables/new-labs/lab_country_tests.csv"), "utf8").catch(() => ""),
@@ -32,8 +32,12 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
       readFile(path.join(process.cwd(), "research/results/tables/new-labs/own_sites_holdout_by_unit.csv"), "utf8").catch(() => ""),
       readFile(path.join(process.cwd(), "research/results/tables/new-labs/prompt_language_local.csv"), "utf8").catch(() => ""),
       readFile(path.join(process.cwd(), "research/results/tables/arena-preference.json"), "utf8").then((value) => JSON.parse(value) as ArenaPreferenceData).catch(() => null),
+      // Written by research/analysis/accessibility.py.
+      readFile(path.join(process.cwd(), "research/results/tables/accessibility_models.csv"), "utf8").catch(() => ""),
+      readFile(path.join(process.cwd(), "research/results/tables/accessibility_tests.csv"), "utf8").catch(() => ""),
+      readFile(path.join(process.cwd(), "research/results/tables/accessibility_rules.csv"), "utf8").catch(() => ""),
     ]);
-    return <main className="paper-page"><ArenaLearnings pages={pages} study={study} tests={tests} holdout={holdout} holdoutUnits={holdoutUnits} promptLanguage={promptLanguage} preference={preference} /></main>;
+    return <main className="paper-page"><ArenaLearnings pages={pages} study={study} tests={tests} holdout={holdout} holdoutUnits={holdoutUnits} promptLanguage={promptLanguage} preference={preference} accessibility={{ models: a11yModels, tests: a11yTests, rules: a11yRules }} /></main>;
   }
   if (tab === "comparison") {
     const rows = await readFile(path.join(process.cwd(), "research/results/tables/dataset-comparison.json"), "utf8").then((value) => JSON.parse(value) as ComparisonRow[]).catch(() => [] as ComparisonRow[]);
