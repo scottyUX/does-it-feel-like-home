@@ -1,0 +1,12 @@
+question,measure,chinese_models,us_models,difference,p,units
+China vs US models,WCAG rules failed,0.887,0.687,0.2,0.3286,10
+China vs US models,Elements failing a WCAG rule,7.463,2.563,4.9,0.0714,10
+China vs US models,Serious or critical WCAG rules failed,0.887,0.687,0.2,0.3286,10
+China vs US models,Best-practice rules failed,2.15,1.712,0.438,0.219,10
+China vs US models,WCAG rules axe could not decide,0.787,0.392,0.396,0.081,10
+China vs US models,Share of pages with no WCAG failure,0.263,0.33,-0.067,0.7238,10
+Chinese vs English prompt (same model and site type),WCAG rules failed,,,0.038,0.4062,10
+Chinese vs English prompt (same model and site type),Elements failing a WCAG rule,,,0.432,0.4102,10
+Chinese vs English prompt (same model and site type),Serious or critical WCAG rules failed,,,0.038,0.4062,10
+Chinese vs English prompt (same model and site type),Best-practice rules failed,,,-0.19,0.2578,10
+Chinese vs English prompt (same model and site type),WCAG rules axe could not decide,,,-0.0,1.0,10

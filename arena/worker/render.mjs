@@ -26,6 +26,8 @@ await build({
 const html = await fs.readFile("/tmp/dist/index.html");
 await fs.writeFile("/output/index.html", html);
 const pageMeasures = await fs.readFile("/opt/arena/page-measures.js", "utf8");
+const axeSource = await fs.readFile("/opt/arena/node_modules/axe-core/axe.min.js", "utf8");
+const axeRun = await fs.readFile("/opt/arena/axe-run.js", "utf8");
 const server = http.createServer((request, response) => {
   if (request.method !== "GET") { response.writeHead(405).end(); return; }
   response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
@@ -65,6 +67,15 @@ try {
   await fs.writeFile("/output/measurements.json", JSON.stringify(metrics, null, 2));
   await fs.writeFile("/output/evidence.json", JSON.stringify(desktop.evidence, null, 2));
   await fs.writeFile("/output/diagnostics.json", JSON.stringify({ errors }, null, 2));
+
+  // Accessibility checks on a fresh desktop page, written last so a failure here cannot lose the measures above.
+  try {
+    const fresh = await visit(browser, 1440, 900, []);
+    await fresh.page.evaluate(axeSource);
+    await fs.writeFile("/output/accessibility.json", JSON.stringify(await fresh.page.evaluate(`${axeRun}\nrunAxe()`), null, 2));
+  } catch (error) {
+    await fs.writeFile("/output/accessibility.json", JSON.stringify({ error: String(error).slice(0, 300) }, null, 2));
+  }
 } finally {
   if (browser) await browser.close();
   server.close();
