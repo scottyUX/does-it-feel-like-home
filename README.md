@@ -137,5 +137,6 @@ recorded. Every accepted site has at least four pages.
 
 ## Citing and reuse
 
-This is unpublished work in progress. No license has been chosen yet, so please ask before reusing the code or
-the generated websites. The Arena data belongs to its authors and is covered by its own terms.
+This is unpublished work in progress. The code, measurements and result files are released under the
+[MIT License](LICENSE). Stock photos stored with the generated websites and the Arena data belong to their own
+authors and keep their own terms.
