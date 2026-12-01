@@ -126,7 +126,7 @@ export function ArenaLearnings({ pages, study, tests, holdout, holdoutUnits, pro
       {recognised.length > 0 && <><p>Some models are much easier to recognize than others (Table 1).</p>
       <Caption n={1}>Share of each model’s home pages that the classifier attributed to that model, on site types held out of training.</Caption>
       <div className="paper-table"><table><thead><tr><th>Model</th><th>Lab</th><th>Home pages</th><th>Recognized</th></tr></thead><tbody>{recognised.map((row) => <tr key={row.model}><td>{row.model.split("/")[1] ?? row.model}</td><td>{row.lab}</td><td>{row.sites}</td><td><strong>{percent(row.recognised)}</strong></td></tr>)}</tbody></table></div></>}
-      <p><strong>What it does not show.</strong> The result says the models’ pages differ in consistent, measurable ways. It does not tell us which design features cause the difference, or that a person would see it. Each brief was generated once per model, so we also cannot yet say how stable a model’s signature is from one run to the next.</p>
+      <p>The result says the models’ pages differ in consistent, measurable ways.</p>
     </Question>
 
     <Question {...q("RQ2")} answer={<>So far it looks specific to each model. The lab of an unseen model was predicted {percent(labOfModel?.accuracy)} of the time (guessing is {percent(labOfModel?.chance)}), and telling China from the US gets close to guessing when the model or lab is new.</>}
