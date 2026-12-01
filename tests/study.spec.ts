@@ -37,8 +37,17 @@ test("English study: timed viewing, reasons, annotations, refresh, and backgroun
     page.getByRole("heading", { name: "Welcome", exact: true }),
   ).toBeVisible();
   await page.screenshot({ path: "test-results/welcome.png" });
-  await page.getByRole("link", { name: "Continue" }).click();
+  await page.getByRole("link", { name: "Continue to tour", exact: true }).click();
   await page.getByRole("button", { name: "Skip", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Tour", exact: true })).toHaveCount(0);
+  await expect(page.locator(".question .helper")).toContainText(
+    "tabs at the top of the screen",
+  );
+  await page.getByRole("button", { name: "Full screen", exact: true }).click();
+  await page.getByRole("button", { name: "Exit full screen", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Full screen", exact: true }),
+  ).toBeVisible();
   const a = page.getByRole("tab", { name: "Website A", exact: true }),
     b = page.getByRole("tab", { name: "Website B", exact: true });
   const enjoy = page.getByRole("radio", {
@@ -123,6 +132,16 @@ test("English study: timed viewing, reasons, annotations, refresh, and backgroun
   let pair = 2;
   while (pair <= pairCount) {
     if (pair > 10) throw new Error("Unexpected pair count");
+    if (pair === 2) {
+      // From pair 2 on the helper line moves behind an info icon.
+      await expect(page.locator(".question .helper")).toHaveCount(0);
+      await page.getByRole("button", { name: "Show help", exact: true }).click();
+      await expect(page.getByRole("tooltip")).toContainText(
+        "tabs at the top of the screen",
+      );
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("tooltip")).toHaveCount(0);
+    }
     await page.getByRole("tab", { name: "Website B", exact: true }).click();
     await page.waitForTimeout(5300);
     await page.getByRole("tab", { name: "Website A", exact: true }).click();
@@ -160,19 +179,18 @@ test("English study: timed viewing, reasons, annotations, refresh, and backgroun
     page.getByRole("heading", { name: "A few questions about you" }),
   ).toBeVisible();
   await expect(page.locator(".background-question").first().getByRole("radio").first()).toBeEnabled();
-  await page
-    .getByRole("button", { name: "Submit", exact: true })
-    .click({ force: true });
-  await expect(page.locator(".background-question.is-missing")).toHaveCount(1);
+  const submit = page.getByRole("button", { name: "Submit", exact: true });
+  await submit.click();
+  await expect(page.locator(".background-question.is-missing")).toHaveCount(8);
   const questions = page.locator(".background-question");
   for (let index = 0; index < 9; index++)
     if (index !== 1)
       await questions.nth(index).getByRole("radio").first().click();
   await expect(
     page.getByRole("button", { name: "Submit", exact: true }),
-  ).toHaveAttribute("aria-disabled", "false");
+  ).toBeEnabled();
   await page.screenshot({ path: "test-results/background.png" });
-  await page.getByRole("button", { name: "Submit", exact: true }).click();
+  await submit.click();
   await expect(page.getByRole("heading", { name: "Thank you!" })).toBeVisible();
 });
 
@@ -185,7 +203,7 @@ test("Chinese introduction and survey use the final wording", async ({
   await expect(
     page.getByRole("heading", { name: "欢迎参加本研究" }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "继续", exact: true }).click();
+  await page.getByRole("link", { name: "继续观看导览", exact: true }).click();
   await page.getByRole("button", { name: "跳过", exact: true }).click();
   await expect(
     page.getByRole("tab", { name: "网站 A", exact: true }),
@@ -204,6 +222,6 @@ test("Chinese introduction and survey use the final wording", async ({
         )
         .map((node) => parseFloat(getComputedStyle(node).fontSize)),
     );
-  expect(Math.min(...sizes)).toBeGreaterThanOrEqual(12);
+  expect(Math.min(...sizes)).toBeGreaterThanOrEqual(13);
   await page.screenshot({ path: "test-results/chinese-survey.png" });
 });

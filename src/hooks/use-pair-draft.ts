@@ -119,7 +119,7 @@ export function usePairDraft(
     };
   }, [key, pair.siteType, ready]);
   useEffect(() => {
-    if (!ready || !loaded || (touring && !state.tourDone)) return;
+    if (!ready || !loaded || touring) return;
     let last = performance.now();
     const timer = setInterval(() => {
       const now = performance.now();
@@ -139,7 +139,7 @@ export function usePairDraft(
       }));
     }, 250);
     return () => clearInterval(timer);
-  }, [tab, ready, touring, state.tourDone, loaded]);
+  }, [tab, ready, touring, loaded]);
   return {
     state,
     setState,

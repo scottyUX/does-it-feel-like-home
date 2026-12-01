@@ -105,6 +105,24 @@ const loadSession = async (id: string) => {
   };
 };
 
+export const updateStudyLanguage = async (locale: Locale) => {
+  const id = await readSessionId();
+  if (!id) return false;
+  const sql = getSql();
+  if (!sql) throw new Error("Study storage is unavailable");
+  const rows = await sql`
+    update sessions
+    set locale = ${locale}
+    where id = ${id}
+      and coalesce(study_data->>'tourDone', 'false') = 'false'
+      and not exists (
+        select 1 from pair_responses where session_id = sessions.id
+      )
+    returning id
+  `;
+  return rows.length > 0;
+};
+
 export const readVisit = async (): Promise<
   | { phase: "pair"; pair: CurrentPair }
   | { phase: "background"; locale: Locale; sessionId: string }

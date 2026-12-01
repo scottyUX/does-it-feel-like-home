@@ -1,0 +1,1937 @@
+[
+  {
+    "collection": "study",
+    "path": "all-sites/study/1a2ad2a5",
+    "model": "qwen/qwen3.8-max",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "clothing",
+    "files": "21"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/d3f41bd2",
+    "model": "qwen/qwen3.8-max",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "clothing",
+    "files": "19"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/25c95347",
+    "model": "google/gemini-4-argon",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "news",
+    "files": "17"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/2208b7c2",
+    "model": "google/gemini-4-argon",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "news",
+    "files": "24"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/77fc1e3d",
+    "model": "moonshotai/kimi-k3",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "news",
+    "files": "14"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/61224bfb",
+    "model": "moonshotai/kimi-k3",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "news",
+    "files": "18"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/f063a523",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "bank",
+    "files": "5"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/1aef96e6",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "bank",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/ea9e38c2",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "beauty-salon",
+    "files": "8"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/e04d032d",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "beauty-salon",
+    "files": "12"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/5503f964",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "clothing",
+    "files": "5"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/ee80a1b7",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "clothing",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/12668563",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "food-delivery",
+    "files": "15"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/eabec02f",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "food-delivery",
+    "files": "20"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/3c5b3a35",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "home-cleaning",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/406a84c5",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "home-cleaning",
+    "files": "5"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/08669a26",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "learning",
+    "files": "15"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/4779caea",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "learning",
+    "files": "6"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/923fdd19",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "news",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/645ae8dc",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "news",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/ad030ef5",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "restaurant",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/b962eb20",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "restaurant",
+    "files": "12"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/7e8650d1",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "social-media",
+    "files": "7"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/dac2aea6",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "social-media",
+    "files": "9"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/4f3aef2b",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "travel",
+    "files": "14"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/63f555da",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "travel",
+    "files": "15"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/bd26a3a1",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "bank",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/1cdb7f6f",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "bank",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/241b404c",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "beauty-salon",
+    "files": "8"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/769ce841",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "beauty-salon",
+    "files": "10"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/332d42f8",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "clothing",
+    "files": "18"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/a49a8bfc",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "clothing",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/f0f375d1",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "food-delivery",
+    "files": "9"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/f36585d5",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "food-delivery",
+    "files": "17"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/65942129",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "home-cleaning",
+    "files": "10"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/e3b6d972",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "home-cleaning",
+    "files": "7"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/ba2b7fe8",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "learning",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/9f32fdfd",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "learning",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/aa047bb5",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "news",
+    "files": "14"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/718b1d4d",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "news",
+    "files": "3"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/d3ef1b6d",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "restaurant",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/3cb9af3c",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "restaurant",
+    "files": "10"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/c1349459",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "social-media",
+    "files": "21"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/140bd5a5",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "social-media",
+    "files": "9"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/9cabc279",
+    "model": "google/gemma-4-31b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "travel",
+    "files": "15"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/35900885",
+    "model": "qwen/qwen3.8-27b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "travel",
+    "files": "13"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/eebb25e5",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "bank",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/bec0e302",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "bank",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/327e89a9",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "beauty-salon",
+    "files": "13"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/1224f28f",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "beauty-salon",
+    "files": "9"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/5976c2d7",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "clothing",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/750e078e",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "clothing",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/60b46f9a",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "food-delivery",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/da51185a",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "food-delivery",
+    "files": "11"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/490eb774",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "home-cleaning",
+    "files": "8"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/c47bff5d",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "home-cleaning",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/ef0dafe2",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "learning",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/392166b0",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "learning",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/6baa50c3",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "news",
+    "files": "5"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/7fec7461",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "news",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/f01d7953",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "restaurant",
+    "files": "5"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/142e55d9",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "restaurant",
+    "files": "11"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/14051729",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "social-media",
+    "files": "8"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/91df879f",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "social-media",
+    "files": "8"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/22d85f08",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "travel",
+    "files": "9"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/7d5861ea",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "travel",
+    "files": "13"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/28732125",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "bank",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/9cb1e1f5",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "bank",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/6c52119b",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "beauty-salon",
+    "files": "12"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/aa7104a7",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "beauty-salon",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/67b6baef",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "clothing",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/19f99ad7",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "clothing",
+    "files": "6"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/2511725a",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "food-delivery",
+    "files": "9"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/467f71d7",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "food-delivery",
+    "files": "11"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/1ebc68c9",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "home-cleaning",
+    "files": "9"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/bd964b49",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "home-cleaning",
+    "files": "8"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/96c0c239",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "learning",
+    "files": "4"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/6104a8d1",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "learning",
+    "files": "6"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/335e2c23",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "news",
+    "files": "5"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/93b25dc2",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "news",
+    "files": "8"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/3648f3aa",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "restaurant",
+    "files": "5"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/912d9bd4",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "restaurant",
+    "files": "8"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/03955467",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "social-media",
+    "files": "7"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/1d67b302",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "social-media",
+    "files": "10"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/92cd304e",
+    "model": "openai/gpt-oss-120b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "travel",
+    "files": "6"
+  },
+  {
+    "collection": "study",
+    "path": "all-sites/study/23644ae9",
+    "model": "qwen/qwen3.5-122b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "travel",
+    "files": "13"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__bank__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "bank",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__bank__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "bank",
+    "files": "9"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__bank__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "bank",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__bank__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "bank",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__bank__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "bank",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__bank__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "bank",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__beauty-salon__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "beauty-salon",
+    "files": "8"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__beauty-salon__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "beauty-salon",
+    "files": "18"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__beauty-salon__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "beauty-salon",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__beauty-salon__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "beauty-salon",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__beauty-salon__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "beauty-salon",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__beauty-salon__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "beauty-salon",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__clothing__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "clothing",
+    "files": "10"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__clothing__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "clothing",
+    "files": "28"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__clothing__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "clothing",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__clothing__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "clothing",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__clothing__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "clothing",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__clothing__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "clothing",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__food-delivery__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "food-delivery",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__food-delivery__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "food-delivery",
+    "files": "24"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__food-delivery__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "food-delivery",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__food-delivery__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "food-delivery",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__food-delivery__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "food-delivery",
+    "files": "10"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__food-delivery__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "food-delivery",
+    "files": "11"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__home-cleaning__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "home-cleaning",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__home-cleaning__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "home-cleaning",
+    "files": "10"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__home-cleaning__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "home-cleaning",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__home-cleaning__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "home-cleaning",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__home-cleaning__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "home-cleaning",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__home-cleaning__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "home-cleaning",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__learning__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "learning",
+    "files": "9"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__learning__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "learning",
+    "files": "15"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__learning__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "learning",
+    "files": "10"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__learning__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "learning",
+    "files": "8"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__learning__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "learning",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__learning__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "learning",
+    "files": "16"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__news__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "news",
+    "files": "18"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__news__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "news",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__news__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "news",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__news__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "news",
+    "files": "11"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__news__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "news",
+    "files": "11"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__news__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "news",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__restaurant__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "restaurant",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__restaurant__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "restaurant",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__restaurant__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "restaurant",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__restaurant__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "restaurant",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__restaurant__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "restaurant",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__restaurant__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "restaurant",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__social-media__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "social-media",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__social-media__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "social-media",
+    "files": "28"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__social-media__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "social-media",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__social-media__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "social-media",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__social-media__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "social-media",
+    "files": "8"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__social-media__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "social-media",
+    "files": "9"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__travel__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "travel",
+    "files": "8"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__travel__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "travel",
+    "files": "17"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__travel__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "travel",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__travel__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "travel",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__travel__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "travel",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/en__travel__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "en",
+    "site_type": "travel",
+    "files": "9"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__bank__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "bank",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__bank__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "bank",
+    "files": "12"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__bank__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "bank",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__bank__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "bank",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__bank__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "bank",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__bank__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "bank",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__beauty-salon__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "beauty-salon",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__beauty-salon__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "beauty-salon",
+    "files": "12"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__beauty-salon__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "beauty-salon",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__beauty-salon__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "beauty-salon",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__beauty-salon__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "beauty-salon",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__beauty-salon__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "beauty-salon",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__clothing__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "clothing",
+    "files": "9"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__clothing__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "clothing",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__clothing__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "clothing",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__clothing__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "clothing",
+    "files": "9"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__clothing__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "clothing",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__clothing__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "clothing",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__food-delivery__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "food-delivery",
+    "files": "8"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__food-delivery__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "food-delivery",
+    "files": "17"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__food-delivery__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "food-delivery",
+    "files": "8"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__food-delivery__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "food-delivery",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__food-delivery__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "food-delivery",
+    "files": "10"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__food-delivery__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "food-delivery",
+    "files": "10"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__home-cleaning__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "home-cleaning",
+    "files": "8"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__home-cleaning__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "home-cleaning",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__home-cleaning__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "home-cleaning",
+    "files": "10"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__home-cleaning__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "home-cleaning",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__home-cleaning__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "home-cleaning",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__learning__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "learning",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__learning__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "learning",
+    "files": "21"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__learning__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "learning",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__learning__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "learning",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__learning__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "learning",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__learning__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "learning",
+    "files": "8"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__news__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "news",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__news__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "news",
+    "files": "27"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__news__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "news",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__news__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "news",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__news__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "news",
+    "files": "11"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__news__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "news",
+    "files": "12"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__restaurant__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "restaurant",
+    "files": "20"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__restaurant__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "restaurant",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__restaurant__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "restaurant",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__restaurant__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "restaurant",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__restaurant__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "restaurant",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__social-media__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "social-media",
+    "files": "9"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__social-media__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "social-media",
+    "files": "34"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__social-media__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "social-media",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__social-media__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "social-media",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__social-media__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "social-media",
+    "files": "9"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__social-media__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "social-media",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__travel__gemma3-27b__run1",
+    "model": "google/gemma-3-27b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "travel",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__travel__glm-4.7-flash-q4_K_M__run1",
+    "model": "zhipu/glm-4.7-flash",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "travel",
+    "files": "15"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__travel__glm4-9b__run1",
+    "model": "zhipu/glm-4-9b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "travel",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__travel__gpt-oss-20b__run1",
+    "model": "openai/gpt-oss-20b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "travel",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__travel__llama4-scout__run1",
+    "model": "meta/llama-4-scout",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "travel",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round1",
+    "path": "all-sites/new-labs-round1/zh__travel__nemotron3-33b__run1",
+    "model": "nvidia/nemotron-3-33b",
+    "origin": "US",
+    "prompt_language": "zh",
+    "site_type": "travel",
+    "files": "7"
+  },
+  {
+    "collection": "new-labs-round2",
+    "path": "all-sites/new-labs-round2/en__clothing__ernie4.5-21b__run1",
+    "model": "baidu/ernie-4.5-21b",
+    "origin": "China",
+    "prompt_language": "en",
+    "site_type": "clothing",
+    "files": "6"
+  },
+  {
+    "collection": "new-labs-round2",
+    "path": "all-sites/new-labs-round2/zh__bank__ernie4.5-21b__run1",
+    "model": "baidu/ernie-4.5-21b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "bank",
+    "files": "5"
+  },
+  {
+    "collection": "new-labs-round2",
+    "path": "all-sites/new-labs-round2/zh__beauty-salon__ernie4.5-21b__run1",
+    "model": "baidu/ernie-4.5-21b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "beauty-salon",
+    "files": "5"
+  },
+  {
+    "collection": "new-labs-round2",
+    "path": "all-sites/new-labs-round2/zh__clothing__ernie4.5-21b__run1",
+    "model": "baidu/ernie-4.5-21b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "clothing",
+    "files": "4"
+  },
+  {
+    "collection": "new-labs-round2",
+    "path": "all-sites/new-labs-round2/zh__food-delivery__ernie4.5-21b__run1",
+    "model": "baidu/ernie-4.5-21b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "food-delivery",
+    "files": "4"
+  },
+  {
+    "collection": "new-labs-round2",
+    "path": "all-sites/new-labs-round2/zh__home-cleaning__ernie4.5-21b__run1",
+    "model": "baidu/ernie-4.5-21b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "home-cleaning",
+    "files": "4"
+  },
+  {
+    "collection": "new-labs-round2",
+    "path": "all-sites/new-labs-round2/zh__learning__ernie4.5-21b__run1",
+    "model": "baidu/ernie-4.5-21b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "learning",
+    "files": "4"
+  },
+  {
+    "collection": "new-labs-round2",
+    "path": "all-sites/new-labs-round2/zh__news__ernie4.5-21b__run1",
+    "model": "baidu/ernie-4.5-21b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "news",
+    "files": "4"
+  },
+  {
+    "collection": "new-labs-round2",
+    "path": "all-sites/new-labs-round2/zh__restaurant__ernie4.5-21b__run1",
+    "model": "baidu/ernie-4.5-21b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "restaurant",
+    "files": "5"
+  },
+  {
+    "collection": "new-labs-round2",
+    "path": "all-sites/new-labs-round2/zh__social-media__ernie4.5-21b__run1",
+    "model": "baidu/ernie-4.5-21b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "social-media",
+    "files": "4"
+  },
+  {
+    "collection": "new-labs-round2",
+    "path": "all-sites/new-labs-round2/zh__travel__ernie4.5-21b__run1",
+    "model": "baidu/ernie-4.5-21b",
+    "origin": "China",
+    "prompt_language": "zh",
+    "site_type": "travel",
+    "files": "4"
+  }
+]

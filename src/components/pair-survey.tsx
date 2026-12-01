@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from "react";
+import { Info, Maximize, Minimize, Pencil } from "lucide-react";
 import { StudyShell } from "@/components/study-shell";
 import { WebsiteAnnotations } from "@/components/website-annotations";
 import { usePairDraft } from "@/hooks/use-pair-draft";
@@ -55,14 +63,14 @@ const roundedRectPath = (
 export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
   const text = copy[pair.locale];
   const router = useRouter();
-  const shellRef = useRef<HTMLDivElement>(null);
+  const surveyRef = useRef<HTMLDivElement>(null);
   const [tab, setTab] = useState<SiteTab>("a");
   const [tourStep, setTourStep] = useState<number | null>(showTour ? 0 : null);
   const [loaded, setLoaded] = useState({ a: false, b: false });
   const { state, setState, ready, saveError, clearDraft } = usePairDraft(
     pair,
     tab,
-    tourStep !== null && !pair.tourDone,
+    tourStep !== null,
     loaded[tab],
   );
   const {
@@ -77,8 +85,10 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
     metrics,
     marks,
   } = state;
-  const setStep = (step: number) =>
+  const setStep = (step: number) => {
+    setHintKey(null);
     setState((previous) => ({ ...previous, step }));
+  };
   const recordAnswer = (values: Partial<PairDraft>, index: number) => {
     setState((previous) => {
       const answerTimes = [...previous.metrics.answerTimes];
@@ -106,12 +116,10 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
     b: null,
   });
   const [failed, setFailed] = useState({ a: false, b: false });
-  const [spot, setSpot] = useState<{
-    top: number;
-    left: number;
-    width: number;
-    height: number;
-  } | null>(null);
+  const [measuredSpot, setMeasuredSpot] = useState<
+    (Rect & { step: number }) | null
+  >(null);
+  const spot = measuredSpot?.step === tourStep ? measuredSpot : null;
 
   const bothSeen = state.seen.includes("a") && state.seen.includes("b");
   const locked =
@@ -119,6 +127,7 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
     (!bothSeen || metrics.viewingMs.a < 5000 || metrics.viewingMs.b < 5000);
   const lockedHint = bothSeen ? text.timedHint : text.lockedHint;
   const questionNumber = step === 1 ? 2 : step === 2 ? 3 : 1;
+  const questionVariant = ["question--vote", "question--rating", "question--origin"][questionNumber - 1];
   const nextDisabled =
     pending ||
     (step === 0 && (locked || enjoyment === "")) ||
@@ -144,6 +153,25 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
       return;
     }
     setEnjoyment(value);
+  };
+
+  // From pair 2 on the helper line sits behind an info icon; each opening is recorded.
+  const handleHelp = () => {
+    if (hintKey === "help") {
+      setHintKey(null);
+      return;
+    }
+    setHintKey("help");
+    setState((previous) => ({
+      ...previous,
+      metrics: {
+        ...previous.metrics,
+        helpOpens: [
+          ...(previous.metrics.helpOpens ?? []),
+          { question: questionNumber, at: new Date().toISOString() },
+        ].slice(-50),
+      },
+    }));
   };
 
   const handleToggleTag = (row: keyof ReasonTags, tag: ReasonTag) => {
@@ -188,20 +216,23 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
   };
 
   const handleFinishTour = (skipped = true) => {
-    setState((previous) => ({ ...previous, tourDone: true }));
-    void fetch("/api/study", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        metadata: {
-          tourDone: true,
-          tourSkipped: skipped,
-          screen: { width: innerWidth, height: innerHeight },
-          browser: navigator.userAgent,
-        },
-      }),
-    });
+    if (!pair.tourDone && !state.tourDone) {
+      setState((previous) => ({ ...previous, tourDone: true }));
+      void fetch("/api/study", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          metadata: {
+            tourDone: true,
+            tourSkipped: skipped,
+            screen: { width: innerWidth, height: innerHeight },
+            browser: navigator.userAgent,
+          },
+        }),
+      });
+    }
     setTourStep(null);
+    setMeasuredSpot(null);
     if (showTour) router.replace("/compare");
   };
 
@@ -212,7 +243,7 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
         event instanceof KeyboardEvent
           ? event.key === "Escape"
           : !(event.target instanceof Element) ||
-            !event.target.closest(".answer.is-locked")
+            !event.target.closest(".answer.is-locked, .help-tip")
       )
         setHintKey(null);
     };
@@ -232,20 +263,21 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
     if (tourStep === null) return;
     const target =
       tourStep === 0 ? "switch" : tourStep === 1 ? "website" : "dock";
-    const shell = shellRef.current;
-    const node = shell?.querySelector(`[data-tour="${target}"]`);
-    if (!shell || !(node instanceof HTMLElement)) return;
+    const survey = surveyRef.current;
+    const node = survey?.querySelector(`[data-tour="${target}"]`);
+    if (!survey || !(node instanceof HTMLElement)) return;
     // The tabs get breathing room inside the ring; the website and dock already fill their space.
     const pad = tourStep === 0 ? 8 : 0;
     const update = () => {
-      const shellRect = shell.getBoundingClientRect();
+      const surveyRect = survey.getBoundingClientRect();
       const rect = node.getBoundingClientRect();
-      const top = rect.top - shellRect.top;
-      // Keep the ring and its white outline below the top edge of the window.
+      const top = rect.top - surveyRect.top - survey.clientTop;
+      // Keep the ring and its white outline inside the comparison container.
       const padY = Math.max(0, Math.min(pad, top - 2));
-      setSpot({
+      setMeasuredSpot({
+        step: tourStep,
         top: top - padY,
-        left: rect.left - shellRect.left - pad,
+        left: rect.left - surveyRect.left - survey.clientLeft - pad,
         width: rect.width + pad * 2,
         height: rect.height + padY * 2,
       });
@@ -265,7 +297,11 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
       };
     }
     if (tourStep === 1) {
-      return { top: spot.top + 16, right: 16 };
+      return {
+        top: spot.top + spot.height / 2,
+        right: 16,
+        transform: "translateY(-50%)",
+      };
     }
     return {
       top: spot.top - 18,
@@ -354,18 +390,37 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
     return () => clearTimeout(timer);
   }, [ready, loaded, pair.leftId, pair.rightId, setState]);
   const progress = ((pair.pairIndex + 1) / pair.pairCount) * 100;
+  const tourInstructions =
+    tourStep === null ? null : text.tourSteps[tourStep].copy;
+  const helperText = [text.enjoyHelp, text.familiarHelp, text.originHelp][
+    questionNumber - 1
+  ];
+  const helperVisible = pair.pairIndex === 0;
 
   return (
-    <StudyShell locale={pair.locale} shellRef={shellRef} lockHistory>
+    <StudyShell locale={pair.locale} lockHistory>
       <div
+        ref={surveyRef}
         className={`survey survey--dock survey--stacked${marking ? " is-marking" : ""}`}
       >
         <header className="survey-header">
-          <span className="top-instruction">{text.lookThenAnswer}</span>
+          <div className="progress">
+            <span>{text.progress(pair.pairIndex + 1, pair.pairCount)}</span>
+            <div
+              className="progress-track"
+              role="progressbar"
+              aria-label={text.progress(pair.pairIndex + 1, pair.pairCount)}
+              aria-valuemin={0}
+              aria-valuemax={pair.pairCount}
+              aria-valuenow={pair.pairIndex + 1}
+            >
+              <i style={{ width: `${progress}%` }} />
+            </div>
+          </div>
           <div
             className="site-tabs"
             role="tablist"
-            aria-label={text.lookThenAnswer}
+            aria-label={text.siteTabs}
             data-tour="switch"
           >
             {(["a", "b"] as SiteTab[]).map((site) => (
@@ -388,12 +443,7 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
               label={tab === "a" ? text.websiteA : text.websiteB}
             />
           ) : null}
-          <div className="progress">
-            <span>{text.progress(pair.pairIndex + 1, pair.pairCount)}</span>
-            <div className="progress-track">
-              <i style={{ width: `${progress}%` }} />
-            </div>
-          </div>
+          <FullScreenButton enter={text.fullScreen} exit={text.exitFullScreen} />
         </header>
         {marking ? (
           <WebsiteAnnotations
@@ -481,6 +531,7 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
               }))
             }
             onMark={() => setMarking(true)}
+            onBack={() => setStep(2)}
             note={note}
             pending={pending}
             error={error}
@@ -490,7 +541,7 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
           />
         ) : (
           <section
-            className="question question--dock question--stacked"
+            className={`question question--dock question--stacked question--comparison ${questionVariant}`}
             data-tour="dock"
           >
             <div className="question-heading">
@@ -499,21 +550,22 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
                 {questionNumber === 1 ? text.enjoyQuestion : null}
                 {questionNumber === 2 ? text.familiarity : null}
                 {questionNumber === 3 ? text.origin : null}
+                {helperVisible ? null : (
+                  <HelpTip
+                    key={questionNumber}
+                    label={text.showHelp}
+                    help={helperText}
+                    open={hintKey === "help"}
+                    onToggle={handleHelp}
+                  />
+                )}
               </div>
-              <p className="helper">
-                {questionNumber === 1 ? text.enjoyHelp : null}
-                {questionNumber === 2 ? text.familiarHelp : null}
-                {questionNumber === 3 ? text.originHelp : null}
-              </p>
+              {helperVisible ? <p className="helper">{helperText}</p> : null}
             </div>
             <div className="answer-column">
               {questionNumber === 1 ? (
-                <div className="answer-zone">
-                  <div
-                    className="primary-answers"
-                    role="radiogroup"
-                    aria-label={text.enjoyQuestion}
-                  >
+                <div className="vote-choices" role="radiogroup" aria-label={text.enjoyQuestion}>
+                  <div className="primary-answers">
                     {(
                       [
                         ["left", text.enjoyA],
@@ -533,20 +585,18 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
                       />
                     ))}
                   </div>
-                </div>
-              ) : null}
-              {questionNumber === 1 ? (
-                <div className="secondary-row">
-                  <span className="or-label">{text.or}</span>
-                  <Choice
-                    label={text.tooDifferent}
-                    hint={lockedHint}
-                    selected={enjoyment === "too_different"}
-                    locked={locked}
-                    hinted={hintKey === "too_different"}
-                    secondary
-                    onChoose={() => handleEnjoy("too_different")}
-                  />
+                  <div className="secondary-row">
+                    <span className="or-label">{text.or}</span>
+                    <Choice
+                      label={text.tooDifferent}
+                      hint={lockedHint}
+                      selected={enjoyment === "too_different"}
+                      locked={locked}
+                      hinted={hintKey === "too_different"}
+                      secondary
+                      onChoose={() => handleEnjoy("too_different")}
+                    />
+                  </div>
                 </div>
               ) : null}
               {questionNumber === 2 ? (
@@ -592,6 +642,15 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
                   />
                 </div>
               ) : null}
+              {questionNumber > 1 ? (
+                <button
+                  type="button"
+                  className="study-back"
+                  onClick={() => setStep(step - 1)}
+                >
+                  <span aria-hidden="true">←</span> {text.back}
+                </button>
+              ) : null}
               <button
                 type="button"
                 className="next-button"
@@ -609,14 +668,14 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
             ) : null}
           </section>
         )}
-        {ready && tourStep !== null && !state.tourDone ? (
+        {ready && tourStep !== null ? (
           <div className="tour-layer">
             <div
               className="tour-scrim"
               style={
                 spot
                   ? {
-                      clipPath: `path(evenodd, "M-9999 -9999 H99999 V99999 H-9999 Z ${roundedRectPath(spot, tourStep === 2 ? [8, 8, 0, 0] : [14, 14, 14, 14])}")`,
+                      clipPath: `path(evenodd, "M-9999 -9999 H99999 V99999 H-9999 Z ${roundedRectPath(spot, tourStep === 2 ? [12, 12, 12, 12] : [14, 14, 14, 14])}")`,
                     }
                   : undefined
               }
@@ -630,7 +689,7 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
                   left: spot.left,
                   width: spot.width,
                   height: spot.height,
-                  borderRadius: tourStep === 2 ? "8px 8px 0 0" : 14,
+                  borderRadius: tourStep === 2 ? 12 : 14,
                   boxSizing: "border-box",
                 }}
               />
@@ -638,10 +697,40 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
             <div
               className={`tour-card tour-card--step-${tourStep + 1}`}
               style={tourCardStyle()}
+              role="dialog"
+              aria-labelledby="tour-title"
+              aria-describedby="tour-progress tour-description"
             >
-              <div className="tour-count">{text.tourCount(tourStep + 1)}</div>
-              <strong>{text.tourSteps[tourStep].title}</strong>
-              <p>{text.tourSteps[tourStep].copy}</p>
+              <div className="tour-header">
+                <span className="tour-label">{text.tourLabel}</span>
+                <span id="tour-progress" className="sr-only" aria-live="polite">
+                  {text.tourCount(tourStep + 1, text.tourSteps.length)}
+                </span>
+                <div className="tour-progress" aria-hidden="true">
+                  {text.tourSteps.map(({ title }, index) => (
+                    <span
+                      key={title}
+                      data-state={
+                        index < tourStep ? "complete" : index === tourStep ? "current" : "upcoming"
+                      }
+                    />
+                  ))}
+                </div>
+              </div>
+              <h2 id="tour-title">{text.tourSteps[tourStep].title}</h2>
+              <p id="tour-description">
+                {typeof tourInstructions === "string" || tourInstructions === null ? (
+                  tourInstructions
+                ) : (
+                  <>
+                    {tourInstructions[0]}
+                    <strong>{text.websiteA}</strong>
+                    {tourInstructions[1]}
+                    <strong>{text.websiteB}</strong>
+                    {tourInstructions[2]}
+                  </>
+                )}
+              </p>
               <div className="tour-actions">
                 <button type="button" onClick={() => handleFinishTour()}>
                   {text.tourSkip}
@@ -653,7 +742,7 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
                       className="tour-back"
                       onClick={() => setTourStep(tourStep - 1)}
                     >
-                      {text.tourBack}
+                      {text.back}
                     </button>
                   ) : null}
                   <button
@@ -665,8 +754,8 @@ export const PairSurvey = ({ pair, showTour, details }: PairSurveyProps) => {
                         : setTourStep(tourStep + 1)
                     }
                   >
-                    {tourStep === 2 ? text.tourStart : text.tourNext}{" "}
-                    <span aria-hidden="true">→</span>
+                    {tourStep === 2 ? text.tourStart : text.tourNext}
+                    {tourStep === 2 ? <span aria-hidden="true">→</span> : null}
                   </button>
                 </div>
               </div>
@@ -714,6 +803,75 @@ const SiteDetailsToggle = ({
   );
 };
 
+const subscribeFullScreen = (notify: () => void) => {
+  document.addEventListener("fullscreenchange", notify);
+  return () => document.removeEventListener("fullscreenchange", notify);
+};
+const subscribeNever = () => () => {};
+
+// Hidden when the browser does not allow full screen. Esc exits through the browser itself.
+const FullScreenButton = ({ enter, exit }: { enter: string; exit: string }) => {
+  const active = useSyncExternalStore(
+    subscribeFullScreen,
+    () => document.fullscreenElement !== null,
+    () => false,
+  );
+  const supported = useSyncExternalStore(
+    subscribeNever,
+    () => document.fullscreenEnabled === true,
+    () => false,
+  );
+  const [blocked, setBlocked] = useState(false);
+  if (!supported || blocked) return null;
+  const Icon = active ? Minimize : Maximize;
+  return (
+    <button
+      type="button"
+      className="fullscreen-button"
+      onClick={() => {
+        const change = active
+          ? document.exitFullscreen()
+          : document.documentElement.requestFullscreen();
+        change.catch(() => setBlocked(true));
+      }}
+    >
+      <Icon size={16} strokeWidth={1.6} aria-hidden="true" />
+      {active ? exit : enter}
+    </button>
+  );
+};
+
+const HelpTip = ({
+  label,
+  help,
+  open,
+  onToggle,
+}: {
+  label: string;
+  help: string;
+  open: boolean;
+  onToggle: () => void;
+}) => {
+  const tipId = useId();
+  return (
+    <button
+      type="button"
+      className="help-tip"
+      aria-label={label}
+      aria-expanded={open}
+      aria-describedby={open ? tipId : undefined}
+      onClick={onToggle}
+    >
+      <Info size={16} strokeWidth={1.6} aria-hidden="true" />
+      {open ? (
+        <span id={tipId} className="locked-hint" role="tooltip">
+          {help}
+        </span>
+      ) : null}
+    </button>
+  );
+};
+
 const Choice = ({
   label,
   selected,
@@ -731,6 +889,7 @@ const Choice = ({
   hint?: string;
   onChoose: () => void;
 }) => {
+  const hintId = useId();
   const className = [
     "answer",
     secondary ? "secondary-answer" : "",
@@ -746,14 +905,16 @@ const Choice = ({
       type="button"
       className={className}
       role="radio"
+      aria-label={label}
       aria-checked={selected}
       aria-disabled={locked}
+      aria-describedby={locked && hinted ? hintId : undefined}
       onClick={onChoose}
     >
       <span className="radio" />
       {label}
       {locked ? (
-        <span className="locked-hint" role="tooltip">
+        <span id={hintId} className="locked-hint" role="tooltip">
           {hint}
         </span>
       ) : null}
@@ -809,6 +970,7 @@ const Reasons = ({
   lastPair,
   onOther,
   onMark,
+  onBack,
   note,
   pending,
   error,
@@ -827,6 +989,7 @@ const Reasons = ({
   lastPair: boolean;
   onOther: (row: keyof ReasonOther, value: string) => void;
   onMark: () => void;
+  onBack: () => void;
   note: string;
   pending: boolean;
   error: string;
@@ -843,7 +1006,10 @@ const Reasons = ({
       data-tour="dock"
     >
       <div className="question-heading reasons-heading">
-        <div className="eyebrow">{text.reasonsEyebrow}</div>
+        <div className="eyebrow">
+          {text.reasonsEyebrow}{" "}
+          <span className="optional-label">{text.reasonsOptional}</span>
+        </div>
         <div className="question-copy">{text.reasonsTitle}</div>
         <p className="helper">{text.reasonsHelp}</p>
       </div>
@@ -884,25 +1050,6 @@ const Reasons = ({
           </div>
         ))}
       </div>
-      <div className="annotation-list">
-        <button type="button" className="quiet-button" onClick={onMark}>
-          {text.mark}
-        </button>
-        {marks.map((mark) => (
-          <span
-            key={mark.id}
-            title={`${text.savedMarks} ${mark.side.toUpperCase()} ${mark.note}`}
-          >
-            <Image
-              unoptimized
-              width={92}
-              height={54}
-              src={`/api/study/marks/${mark.id}`}
-              alt={`${mark.side.toUpperCase()} ${mark.note}`}
-            />
-          </span>
-        ))}
-      </div>
       <div className="reasons-footer">
         <label>
           <span>{text.reasonsNote}</span>
@@ -913,6 +1060,13 @@ const Reasons = ({
             onChange={(event) => onNote(event.target.value)}
           />
         </label>
+        <button type="button" className="reasons-mark" onClick={onMark}>
+          <Pencil size={14} aria-hidden="true" />
+          {text.mark}
+        </button>
+        <button type="button" className="study-back" disabled={pending} onClick={onBack}>
+          <span aria-hidden="true">←</span> {text.back}
+        </button>
         <button
           type="button"
           className="next-button"
@@ -923,6 +1077,24 @@ const Reasons = ({
           <span aria-hidden="true">→</span>
         </button>
       </div>
+      {marks.length ? (
+        <div className="annotation-list">
+          {marks.map((mark) => (
+            <span
+              key={mark.id}
+              title={`${text.savedMarks} ${mark.side.toUpperCase()} ${mark.note}`}
+            >
+              <Image
+                unoptimized
+                width={92}
+                height={54}
+                src={`/api/study/marks/${mark.id}`}
+                alt={`${mark.side.toUpperCase()} ${mark.note}`}
+              />
+            </span>
+          ))}
+        </div>
+      ) : null}
       {error ? (
         <p className="study-error" role="alert">
           {error}

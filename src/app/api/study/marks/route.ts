@@ -1,10 +1,11 @@
 import { NextRequest } from "next/server";
 import { getSql } from "@/lib/db";
 import { readVisit } from "@/lib/session";
+import { isStudyRequestSameOrigin } from "@/lib/study-origin";
 import type { WebsiteMark } from "@/lib/types";
 
 export async function POST(request: NextRequest) {
-  if (request.headers.get("origin") !== request.nextUrl.origin)
+  if (!isStudyRequestSameOrigin(request))
     return new Response(null, { status: 403 });
   const visit = await readVisit();
   const sql = getSql();

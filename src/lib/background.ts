@@ -231,18 +231,26 @@ export const backgroundQuestions = (locale: Locale): BackgroundQuestion[] =>
 
 const allowed = (question: BackgroundQuestion) => new Set(question.options.map((option) => option.value));
 
-export const backgroundIsComplete = (locale: Locale, answers: BackgroundAnswers) =>
-  backgroundQuestions(locale).every((question) => {
+export const incompleteBackgroundQuestions = (locale: Locale, answers: BackgroundAnswers) =>
+  backgroundQuestions(locale).filter((question) => {
     const value = answers[question.id];
     if (Array.isArray(value)) {
-      if (!value.every((item) => allowed(question).has(item))) return false;
-      return !value.includes(GENDER_UNDISCLOSED) || value.length === 1;
+      return (
+        !value.every((item) => allowed(question).has(item)) ||
+        (value.includes(GENDER_UNDISCLOSED) && value.length !== 1)
+      );
     }
-    if (!value) return Boolean(question.optional);
-    if (!allowed(question).has(value)) return false;
-    if (question.specifyKey && value === "other") return answers[question.specifyKey].trim().length > 0;
-    return true;
+    if (!value) return !question.optional;
+    if (!allowed(question).has(value)) return true;
+    return Boolean(
+      question.specifyKey &&
+        value === "other" &&
+        !answers[question.specifyKey].trim(),
+    );
   });
+
+export const backgroundIsComplete = (locale: Locale, answers: BackgroundAnswers) =>
+  incompleteBackgroundQuestions(locale, answers).length === 0;
 
 export const backgroundIsValid = (answers: BackgroundAnswers) => backgroundIsComplete("en", answers);
 

@@ -103,6 +103,8 @@ export type PairMetrics = {
   loadFailures: { side: WebsiteSide; page: string; at: string }[];
   brokenImages: Record<string, number>;
   answerTimes: number[];
+  // Each time a participant opens a question's help tooltip (shown from pair 2 on).
+  helpOpens?: { question: number; at: string }[];
   startedAt: string;
 };
 export type PairDraft = {

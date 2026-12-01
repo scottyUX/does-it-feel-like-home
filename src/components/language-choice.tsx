@@ -1,53 +1,55 @@
 "use client";
 import { StudyShell } from "@/components/study-shell";
 
-import { useState } from "react";
-import { createSession } from "@/lib/actions";
+import { useState, useTransition } from "react";
+import { changeStudyLanguage, createSession } from "@/lib/actions";
 import { copy } from "@/lib/copy";
 import type { Locale } from "@/lib/types";
 
-export const LanguageChoice = () => {
+export const LanguageChoice = ({ changingLanguage = false }: { changingLanguage?: boolean }) => {
   const [error, setError] = useState("");
-  const [pending, setPending] = useState<Locale | null>(null);
+  const [pending, startTransition] = useTransition();
 
-  const handleChoose = async (locale: Locale) => {
-    setPending(locale);
+  const handleChoose = (locale: Locale) => {
     setError("");
-    const result = await createSession(locale, {
-      screen: { width: innerWidth, height: innerHeight },
-      browser: navigator.userAgent,
+    startTransition(async () => {
+      const result = changingLanguage
+        ? await changeStudyLanguage(locale)
+        : await createSession(locale, {
+            screen: { width: innerWidth, height: innerHeight },
+            browser: navigator.userAgent,
+          });
+      if (result?.error) setError(result.error);
     });
-    if (result?.error) {
-      setError(result.error);
-      setPending(null);
-    }
   };
 
   return (
     <StudyShell>
-      <div className="static-page">
+      <div className="static-page language-page">
         <main className="language-card">
-          <span className="concept-kicker">{copy.en.studyKicker}</span>
-          <h1>{copy.en.chooseLanguage}</h1>
-          <p>{copy.zh.chooseLanguage}</p>
-          <p>{copy.en.intro}</p>
+          <p className="concept-kicker">
+            <span lang="zh-CN">{copy.zh.studyKicker}</span> · {copy.en.studyKicker}
+          </p>
+          <h1 lang="zh-CN">{copy.zh.chooseLanguage}</h1>
+          <p className="language-subtitle">{copy.en.chooseLanguage}</p>
           <div className="language-actions">
             <button
               type="button"
               className="next-button"
-              disabled={pending !== null}
-              onClick={() => handleChoose("en")}
+              disabled={pending}
+              lang="zh-CN"
+              onClick={() => handleChoose("zh")}
             >
-              {copy.en.english}
+              {copy.zh.chinese}
               <span aria-hidden="true">→</span>
             </button>
             <button
               type="button"
               className="next-button next-button--secondary"
-              disabled={pending !== null}
-              onClick={() => handleChoose("zh")}
+              disabled={pending}
+              onClick={() => handleChoose("en")}
             >
-              {copy.zh.chinese}
+              {copy.en.english}
               <span aria-hidden="true">→</span>
             </button>
           </div>
