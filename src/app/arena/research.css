@@ -78,3 +78,4 @@ body:has(.arena-dashboard){background:#fff}
 .paper-steps{list-style:decimal}.paper ul{list-style:disc}.paper-references{list-style:decimal}
 .paper-table td.paper-cell-note{font-size:.8rem;color:#555;font-weight:400;max-width:260px}
 .paper-cell-p{display:block;margin-top:2px;font-size:.74rem;color:#777;font-weight:400}.paper .paper-table-note{margin:-8px 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:.8rem;line-height:1.5;color:#555}
+.paper-verdict-yes{color:#1e5c33}.paper-verdict-opposite{color:#8a4b0f}.paper-verdict-none{color:#777}
