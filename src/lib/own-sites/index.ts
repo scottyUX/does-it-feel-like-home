@@ -15,8 +15,8 @@ export async function loadOwnSites(): Promise<OwnSite[]> {
 
 export async function loadOwnMeasurements(site: OwnSite): Promise<Record<string, number> | null> {
   if (site.collection === "new-labs-round2") return null;
-  const file = site.collection === "study" ? "research/results/study/pages.json" : "research/results/new-labs/pages.json";
-  const pages = await readFile(path.join(process.cwd(), file), "utf8").then((s) => JSON.parse(s) as Record<string, unknown>[]).catch(() => [] as Record<string, unknown>[]);
+  // Each path is written out in full so the build bundles only these two files.
+  const pages = await (site.collection === "study" ? readFile(path.join(process.cwd(), "research/results/study/pages.json"), "utf8") : readFile(path.join(process.cwd(), "research/results/new-labs/pages.json"), "utf8")).then((s) => JSON.parse(s) as Record<string, unknown>[]).catch(() => [] as Record<string, unknown>[]);
   const page = pages.find((row) => row.site === site.id && row.is_home === 1);
   if (!page) return null;
   return Object.fromEntries(Object.entries(page).filter(([key, value]) => !["is_home", "javascript_errors", "blocked_requests"].includes(key) && typeof value === "number" && Number.isFinite(value))) as Record<string, number>;

@@ -7,7 +7,6 @@ import "../../../research.css";
 
 export const instant = false;
 export default async function OwnSitePage({ params, searchParams }: { params: Promise<{ collection: string; id: string }>; searchParams: Promise<{ other?: string | string[] }> }) {
-  if (process.env.NODE_ENV !== "development") notFound();
   const { collection, id } = await params;
   const selectedOther = (await searchParams).other;
   const sites = await loadOwnSites();

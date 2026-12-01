@@ -5,7 +5,6 @@ import { placeholderBytes, preparePreviewText } from "@/lib/own-sites/preview-im
 const types: Record<string, string> = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml", ".woff": "font/woff", ".woff2": "font/woff2", ".ico": "image/x-icon" };
 
 export async function GET(request: Request, context: { params: Promise<{ collection: string; id: string; file?: string[] }> }) {
-  if (process.env.NODE_ENV !== "development") return new Response(null, { status: 404 });
   const { collection, id, file = [] } = await context.params;
   if (!["study", "new-labs-round1", "new-labs-round2"].includes(collection) || !/^[a-zA-Z0-9._-]+$/.test(id) || id.startsWith(".") || file.some((part) => !/^[a-zA-Z0-9._-]+$/.test(part) || part.startsWith("."))) return new Response(null, { status: 404 });
   try {

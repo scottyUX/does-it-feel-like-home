@@ -1,7 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { type SimilarityData } from "@/components/arena-similarity";
 import { ArenaDatasetComparison, type ComparisonRow } from "@/components/arena-dataset-comparison";
 import { ArenaPreference, type ArenaPreferenceData } from "@/components/arena-preference";
@@ -15,16 +14,17 @@ import "../research.css";
 export const instant = false;
 
 // Both written by research/analysis/export_country_signals.py.
-const sources = { ours: "research/results/new-labs/country-signals.json", arena: "research/results/tables/arena-country-signals.json" };
+// Each path is written out in full at its readFile call so the build bundles only these two files.
+const readOurs = () => readFile(path.join(process.cwd(), "research/results/new-labs/country-signals.json"), "utf8");
+const readArena = () => readFile(path.join(process.cwd(), "research/results/tables/arena-country-signals.json"), "utf8");
 const tabs = [{ key: "ours", label: "Our generated sites" }, { key: "arena", label: "Arena WebDev" }, { key: "comparison", label: "Arena vs our study" }, { key: "learned", label: "What we learned" }] as const;
 
 export default async function ComparePage({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
-  if (process.env.NODE_ENV !== "development") notFound();
   const selected = (await searchParams).data;
   const tab = selected === "arena" ? "arena" : selected === "comparison" ? "comparison" : selected === "learned" ? "learned" : "ours";
   if (tab === "learned") {
     const [pages, study, tests] = await Promise.all([
-      readFile(path.join(process.cwd(), sources.ours), "utf8").then((value) => JSON.parse(value) as SignalPage[]).catch(() => [] as SignalPage[]),
+      readOurs().then((value) => JSON.parse(value) as SignalPage[]).catch(() => [] as SignalPage[]),
       readFile(path.join(process.cwd(), "research/results/study/pages.json"), "utf8").then((value) => JSON.parse(value)).catch(() => []),
       readFile(path.join(process.cwd(), "research/results/tables/new-labs/lab_country_tests.csv"), "utf8").catch(() => ""),
     ]);
@@ -35,7 +35,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
     const similarity = await readFile(path.join(process.cwd(), "research/results/tables/site-similarity.json"), "utf8").then((value) => JSON.parse(value) as SimilarityData).catch(() => null);
     return <main className="arena-dashboard arena-compare-page"><Link href="/arena" className="arena-compare-back">← Back</Link><div className="arena-compare-heading"><p className="arena-eyebrow">EXPLORATORY ANALYSIS</p><h1>Arena vs our study</h1><p>Compare paired design signals across two datasets.</p></div><nav className="data-tabs" aria-label="Data set">{tabs.map((item) => <Link key={item.key} href={item.key === "ours" ? "/arena/compare" : `/arena/compare?data=${item.key}`} aria-current={item.key === tab ? "page" : undefined}>{item.label}</Link>)}</nav>{rows.length ? <ArenaDatasetComparison rows={rows} similarity={similarity} /> : <p>Comparison data unavailable. Run <code>python3 research/analysis/export_dataset_comparison.py</code>.</p>}</main>;
   }
-  const pages = await readFile(path.join(process.cwd(), sources[tab]), "utf8")
+  const pages = await (tab === "arena" ? readArena() : readOurs())
     .then((value) => JSON.parse(value) as SignalPage[]).catch(() => [] as SignalPage[]);
   const preference = tab === "arena" ? await readFile(path.join(process.cwd(), "research/results/tables/arena-preference.json"), "utf8")
     .then((value) => JSON.parse(value) as ArenaPreferenceData).catch(() => null) : null;

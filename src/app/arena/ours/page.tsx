@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { loadOwnSites } from "@/lib/own-sites";
 import { OwnSitesList } from "@/components/own-sites-list";
 import { ArenaDatasetNav } from "@/components/arena-dataset-nav";
@@ -7,7 +6,6 @@ import "../research.css";
 
 export const instant = false;
 export default async function OwnSitesPage() {
-  if (process.env.NODE_ENV !== "development") notFound();
   const sites = await loadOwnSites().catch(() => []);
   const ready = sites.filter((site) => site.ready).length;
   return <main className="arena-dashboard">
