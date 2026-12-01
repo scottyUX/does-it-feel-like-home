@@ -1,0 +1,36 @@
+measure,label,literature_higher_on,source,dataset,china,us,p,units,same_direction_as_literature
+visible_elements_first_screen,Elements on first screen,Chinese,Li et al.,local,41.25,24.595,0.0095,"10 models (4 Chinese), 198 home pages",1
+visible_elements_first_screen,Elements on first screen,Chinese,Li et al.,frontier,95.341,115.878,0.4,"6 models (3 Chinese), 99 home pages",0
+visible_elements_first_screen,Elements on first screen,Chinese,Li et al.,arena_zh,115.059,118.653,0.7841,101 battles,0
+visible_elements_first_screen,Elements on first screen,Chinese,Li et al.,arena_en,81.168,93.673,0.145,101 battles,0
+visible_elements_first_screen,Elements on first screen,Chinese,Li et al.,arena,98.114,106.163,0.3077,202 battles,0
+text_blocks,Separate text blocks,Chinese,Li et al.,local,48.05,14.752,0.0286,"10 models (4 Chinese), 198 home pages",1
+text_blocks,Separate text blocks,Chinese,Li et al.,frontier,154.801,126.744,0.4,"6 models (3 Chinese), 99 home pages",1
+text_blocks,Separate text blocks,Chinese,Li et al.,arena_zh,73.871,84.802,0.3966,101 battles,0
+text_blocks,Separate text blocks,Chinese,Li et al.,arena_en,99.792,110.663,0.2729,101 battles,0
+text_blocks,Separate text blocks,Chinese,Li et al.,arena,86.832,97.733,0.1663,202 battles,0
+nav_items,Navigation items,Chinese,Alexander et al.,local,4.625,3.229,0.2524,"10 models (4 Chinese), 198 home pages",1
+nav_items,Navigation items,Chinese,Alexander et al.,frontier,10.489,10.172,1.0,"6 models (3 Chinese), 99 home pages",1
+nav_items,Navigation items,Chinese,Alexander et al.,arena_zh,1.693,3.109,0.0006,101 battles,0
+nav_items,Navigation items,Chinese,Alexander et al.,arena_en,3.178,3.891,0.1385,101 battles,0
+nav_items,Navigation items,Chinese,Alexander et al.,arena,2.436,3.5,0.0002,202 battles,0
+css_animated_elements,Animated elements,Chinese,Li et al.,local,0.025,0.0,0.4,"10 models (4 Chinese), 198 home pages",1
+css_animated_elements,Animated elements,Chinese,Li et al.,frontier,0.458,0.017,0.4,"6 models (3 Chinese), 99 home pages",1
+css_animated_elements,Animated elements,Chinese,Li et al.,arena_zh,4.267,9.277,0.0754,101 battles,0
+css_animated_elements,Animated elements,Chinese,Li et al.,arena_en,6.277,5.178,0.5261,101 battles,1
+css_animated_elements,Animated elements,Chinese,Li et al.,arena,5.272,7.228,0.3012,202 battles,0
+footer_links,Footer links,Western,Li et al.,local,4.912,0.592,0.0143,"10 models (4 Chinese), 198 home pages",0
+footer_links,Footer links,Western,Li et al.,frontier,10.842,8.75,0.3,"6 models (3 Chinese), 99 home pages",0
+footer_links,Footer links,Western,Li et al.,arena_zh,1.149,0.594,0.1457,101 battles,0
+footer_links,Footer links,Western,Li et al.,arena_en,4.574,3.564,0.0924,101 battles,0
+footer_links,Footer links,Western,Li et al.,arena,2.861,2.079,0.0274,202 battles,0
+saturation,Saturation,Western,Li et al.,local,0.149,0.119,0.5429,"10 models (4 Chinese), 198 home pages",0
+saturation,Saturation,Western,Li et al.,frontier,0.152,0.111,0.3,"6 models (3 Chinese), 99 home pages",0
+saturation,Saturation,Western,Li et al.,arena_zh,0.38,0.416,0.2239,101 battles,1
+saturation,Saturation,Western,Li et al.,arena_en,0.371,0.4,0.3016,101 battles,1
+saturation,Saturation,Western,Li et al.,arena,0.375,0.408,0.1128,202 battles,1
+has_hover_menu,Has a hover-reveal menu,Western,Alexander et al.,local,0.0,0.0,1.0,"10 models (4 Chinese), 198 home pages",
+has_hover_menu,Has a hover-reveal menu,Western,Alexander et al.,frontier,0.0,0.0,1.0,"6 models (3 Chinese), 99 home pages",
+has_hover_menu,Has a hover-reveal menu,Western,Alexander et al.,arena_zh,0.0,0.01,1.0,101 battles,1
+has_hover_menu,Has a hover-reveal menu,Western,Alexander et al.,arena_en,0.01,0.0,1.0,101 battles,0
+has_hover_menu,Has a hover-reveal menu,Western,Alexander et al.,arena,0.005,0.005,1.0,202 battles,

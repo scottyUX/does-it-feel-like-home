@@ -1,7 +1,9 @@
 """Measure every page of every study site with the same page measures as the Arena worker.
 
-Usage: python measure_study_sites.py <repo root> <output dir> [staged sites dir]
-With a third argument, measures the staged sites there (scripts/stage-new-sites.mts) instead of the manifest's.
+Usage: python measure_study_sites.py <repo root> <output dir> [staged sites dir | manifest.json] [--home-only]
+With a third argument, measures the staged sites there (scripts/stage-new-sites.mts) instead of the manifest's, or,
+if it ends in .json, the sites listed in that manifest (for example data/manifest.next.json). --home-only measures
+only each site's index.html.
 Each site in data/manifest.json is opened from file:// in headless Chromium (zh-CN locale) at 1440x900 and
 390x844. Non-file requests are blocked and counted. For each page: arena/worker/page-measures.js, screenshot
 measures (pixels.py) for the first screen, and for the home page the hover-menu test and screenshots.
@@ -12,6 +14,8 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pixels import measure as pixel_measures
 
+HOME_ONLY = "--home-only" in sys.argv
+sys.argv = [a for a in sys.argv if a != "--home-only"]
 ROOT, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 PAGE_JS = open(os.path.join(ROOT, "arena/worker/page-measures.js")).read() + "\nmeasurePage()"
 CHINESE = re.compile(r"^(qwen|moonshotai|deepseek|z-ai|zhipu|minimax|xiaomi|baidu|bytedance|tencent)/", re.I)
@@ -52,7 +56,9 @@ STAGED_NAMES = {"glm-4.7-flash:q4_K_M": "zhipu/glm-4.7-flash", "llama4:scout": "
                 "ernie4.5:21b": "baidu/ernie-4.5-21b", "seed-oss:36b": "bytedance/seed-oss-36b", "kimi-linear:48b": "moonshotai/kimi-linear-48b",
                 "deepseek-coder-v2:16b": "deepseek/deepseek-coder-v2-16b", "hunyuan:a13b": "tencent/hunyuan-a13b", "phi4:14b": "microsoft/phi-4",
                 "granite4.2:30b": "ibm/granite-4.2-30b", "olmo-3.1:32b-instruct": "ai2/olmo-3.1-32b", "inkling-2-mini:26b-a5b": "thinkingmachines/inkling-2-mini"}
-if len(sys.argv) > 3:  # optional: a folder of staged sites (scripts/stage-new-sites.mts) instead of the study manifest
+if len(sys.argv) > 3 and sys.argv[3].endswith(".json"):  # optional: another manifest of sites in sites/
+    sites = [{**s, "folder": os.path.join(ROOT, "sites", s["id"])} for s in json.load(open(os.path.abspath(sys.argv[3])))["sites"]]
+elif len(sys.argv) > 3:  # optional: a folder of staged sites (scripts/stage-new-sites.mts) instead of the study manifest
     staged_dir = os.path.abspath(sys.argv[3])
     sites = []
     for d in sorted(os.listdir(staged_dir)):
@@ -70,7 +76,7 @@ with sync_playwright() as p:
         model = site["model"].split(" (")[0]
         folder = site["folder"]
         pages = sorted(f for f in os.listdir(folder) if f.endswith(".html"))
-        pages = ["index.html"] + [f for f in pages if f != "index.html"]
+        pages = ["index.html"] + ([] if HOME_ONLY else [f for f in pages if f != "index.html"])
         blocked, errors = set(), []
         for name in pages:
             url = "file://" + os.path.join(folder, name)

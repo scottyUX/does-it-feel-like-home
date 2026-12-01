@@ -73,6 +73,7 @@ Paths are under `research/results/tables/` unless they start with `research/`.
 | List of our own sites on `/arena/ours` | `scripts/build-own-sites-index.py` | `data/own-sites-index.json` |
 | Automated accessibility of our own sites: per model, China vs US, prompt language, which checks fail | `research/measures/measure_accessibility.py` (axe-core run), then `research/analysis/accessibility.py` | `research/results/{study,new-labs}/accessibility.json`, `accessibility_models.csv`, `accessibility_tests.csv`, `accessibility_rules.csv` |
 | Automated accessibility of Arena sites (run in progress; needs the private Arena data and Docker) | `arena/worker/render.mjs`, then `research/analysis/arena_accessibility.py` | `arena_accessibility_*.csv` once the run is complete |
+| Literature-described differences (density, navigation, footer links, saturation) in local, frontier and Arena sites | `research/analysis/literature_expectations.py` | `literature_expectations.csv` |
 | Round 2 confirmatory test (not run yet) | `research/analysis/round2_confirm.py` | plan in `research/preregistration/round2-country-signals.md` |
 
 The 40 measures are defined in `arena/worker/page-measures.js` (page structure and text checks) and
