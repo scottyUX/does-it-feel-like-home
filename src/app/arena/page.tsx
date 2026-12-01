@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ArenaDatasetNav } from "@/components/arena-dataset-nav";
 import { ArenaPairList } from "@/components/arena-pair-list";
@@ -44,7 +44,8 @@ async function loadPilot(): Promise<{ report: Report; pairs: Pair[]; scores: Sco
 }
 
 export default async function ArenaPage() {
-  if (process.env.NODE_ENV !== "development") notFound();
+  // The Arena pilot data is private and only exists locally; elsewhere show our own sites.
+  if (process.env.NODE_ENV !== "development") redirect("/arena/ours");
   const pilot = await loadPilot();
 
   return (
