@@ -1,0 +1,8 @@
+sites,test,result,chance,p,detail
+Frontier (99),Which of 6 models (site type held out),0.5859,0.1667,,qwen4-max 47%; kimi-k3.1-pro 47%; deepseek-v4.1-flash-1017 42%; gpt-6.2-sol 95%; claude-opus-5 65%; gemini-4-argon 33%
+Frontier (99),China vs US (site type held out),0.7838,0.5,,every model still in training
+Frontier (99),China vs US (lab held out),0.386,0.5,0.6,exact over 20 labellings; mean of labellings 0.38
+Local + frontier (297),Which of 16 models (site type held out),0.5051,0.0625,,
+Local + frontier (297),China vs US (lab held out),0.5363,0.5,0.119,exact over 126 labellings; mean of labellings 0.40
+"Train local, test frontier",China vs US,0.5,0.5,,deepseek-v4.1-flash-1017 100%; kimi-k3.1-pro 100%; gpt-6.2-sol 0%; qwen4-max 100%; claude-opus-5 0%; gemini-4-argon 0%
+"Train frontier, test local",China vs US,0.5687,0.5,,gemma-4-31b 100%; qwen3.8-27b 40%; gpt-oss-120b 100%; qwen3.5-122b 0%; gemma-3-27b 100%; glm-4.7-flash 15%; glm-4-9b 0%; gpt-oss-20b 100%; llama-4-scout 100%; nemotron-3-33b 100%

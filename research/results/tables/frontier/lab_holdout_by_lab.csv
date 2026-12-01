@@ -1,0 +1,16 @@
+sites,lab,origin,pages,correct
+Frontier (99),Alibaba,China,17,0.5294
+Frontier (99),Anthropic,US,20,0.25
+Frontier (99),DeepSeek,China,19,0.5789
+Frontier (99),Google,US,6,0.1667
+Frontier (99),Moonshot,China,17,0.8235
+Frontier (99),OpenAI,US,20,0.0
+Local + frontier (297),Alibaba,China,57,0.5439
+Local + frontier (297),Anthropic,US,20,0.15
+Local + frontier (297),DeepSeek,China,19,0.8421
+Local + frontier (297),Google,US,44,0.5909
+Local + frontier (297),Meta,US,20,0.9
+Local + frontier (297),Moonshot,China,17,0.6471
+Local + frontier (297),NVIDIA,US,20,0.9
+Local + frontier (297),OpenAI,US,60,0.5333
+Local + frontier (297),Zhipu,China,40,0.15

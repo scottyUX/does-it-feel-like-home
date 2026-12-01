@@ -1,0 +1,7 @@
+model,lab,origin,home_pages,visible_elements_first_screen,footer_links,visible_links,page_screens,price_in_yuan,visible_text_chars,text_blocks,images,icp_record,wechat,customer_service
+qwen/qwen4-max,Alibaba,China,17,109.765,11.824,38.235,5.086,0.882,1607.059,154.176,11.0,0.647,0.353,0.412
+moonshotai/kimi-k3.1-pro,Moonshot,China,17,87.941,9.176,34.529,5.375,0.765,1513.529,157.647,6.941,0.0,0.118,0.353
+deepseek/deepseek-v4.1-flash-1017,DeepSeek,China,19,88.316,11.526,40.579,5.139,0.842,1592.0,152.579,9.316,0.368,0.263,0.474
+openai/gpt-6.2-sol,OpenAI,US,20,123.65,5.85,29.1,2.467,0.7,641.3,78.95,6.6,0.0,0.0,0.05
+anthropic/claude-opus-5,Anthropic,US,20,75.65,9.9,38.75,4.301,0.95,1438.65,125.95,11.25,0.5,0.25,0.3
+google/gemini-4-argon,Google,US,6,148.333,10.5,42.5,5.167,0.667,2625.0,175.333,16.0,0.5,0.333,0.333
