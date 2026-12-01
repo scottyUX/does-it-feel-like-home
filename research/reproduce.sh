@@ -23,6 +23,7 @@ step "$PY" research/analysis/transfer_classifier.py "$T"
 
 # Our 10 local models: model, lab and country tests; prompt language; the five signals.
 step "$PY" research/analysis/lab_country_tests.py . research/results/new-labs/pages.json "$T/new-labs"
+step "$PY" research/analysis/own_sites_holdout.py
 step "$PY" research/analysis/country_signals_exploratory.py
 step "$PY" research/analysis/export_country_signals.py
 step "$PY" research/analysis/prompt_language_local.py

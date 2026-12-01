@@ -58,6 +58,7 @@ Paths are under `research/results/tables/` unless they start with `research/`.
 |---|---|---|
 | Model identity: which of 10 models, on held-out site types | `research/analysis/lab_country_tests.py` | `new-labs/lab_country_tests.csv` |
 | Country of an unseen lab and of an unseen model, with exact p | `research/analysis/lab_country_tests.py` | `new-labs/lab_country_tests.csv` |
+| China vs US classifier on our own sites with site types, models or labs held out | `research/analysis/own_sites_holdout.py` | `new-labs/own_sites_holdout.csv`, `new-labs/own_sites_holdout_by_unit.csv` |
 | China vs US classifier on the study sites and on Arena (four feature sets) | `research/analysis/run_comparisons.py` | `classifier.csv` |
 | Origin of a lab never seen, Arena sites | `research/analysis/leave_one_lab_out.py` | `classifier_leave_one_lab_out.csv`, `classifier_leave_one_lab_out_by_lab.csv` |
 | Which lab (Arena) or which model (study) | `research/analysis/predict_lab.py` | `predict_lab.csv`, `predict_lab_by_class.csv` |
