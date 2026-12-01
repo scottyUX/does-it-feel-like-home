@@ -5,9 +5,9 @@ import type { SignalPage } from "@/components/country-signal-plots";
 import { measureGroups } from "@/lib/arena/study-measures";
 
 type Props = { pages: SignalPage[]; tests: string; holdout: string; holdoutUnits: string; promptLanguage: string; preference: ArenaPreferenceData | null; accessibility: { models: string; tests: string; rules: string }; profiles: string; crossDataset: { frontier: string; arenaKnown: string; arenaLab: string }; literature: string };
-type Status = "supported" | "not-supported" | "partly" | "first" | "untested" | "running";
+type Status = "supported" | "not-supported" | "mixed" | "partly" | "first" | "untested" | "running";
 
-const statusLabels: Record<Status, string> = { supported: "Supported in this sample", "not-supported": "Not supported so far", partly: "Partly answered", first: "First evidence", untested: "Not tested yet", running: "In progress" };
+const statusLabels: Record<Status, string> = { supported: "Supported in this sample", "not-supported": "Not supported so far", mixed: "Mixed evidence", partly: "Partly answered", first: "First evidence", untested: "Not tested yet", running: "In progress" };
 const round = (number: number) => Math.round(Number((number * 100).toFixed(6)));
 const percent = (value: string | number | undefined) => { const number = Number(value); return value !== undefined && value !== "" && Number.isFinite(number) ? `${round(number)}%` : "Unavailable"; };
 
@@ -101,7 +101,7 @@ export function ArenaLearnings({ pages, tests, holdout, holdoutUnits, promptLang
     { id: "RQ1", status: "supported", question: "Do AI models leave a recognizable design signature in the websites they generate?", short: <>Yes: the right model out of 10 was picked {percent(model?.accuracy)} of the time (guessing is {percent(model?.chance)}).</> },
     { id: "RQ2", status: "supported", question: "Is a model’s design signature its own, rather than shared across its lab or country?", short: <>Yes: in three datasets, a classifier can tell China-developed from US-developed models only when it already knows the model.</> },
     { id: "RQ3", status: "supported", question: "Do models differ in how much they localize a site for a Chinese audience, and does the prompt language change that?", short: <>Yes: some models add many China-specific details and others none, led by Alibaba’s Qwen models. The prompt language made no detectable difference.</> },
-    { id: "RQ4", status: "supported", question: "Do AI-generated sites show the design differences documented between Chinese and Western websites?", short: <>Yes for density among our small local models, as the literature describes. Not in the frontier models or on Arena, and footer links run the other way.</> },
+    { id: "RQ4", status: "mixed", question: "Do AI-generated sites show the design differences documented between Chinese and Western websites?", short: <>Mixed. Density differences appear among our small local models, as the literature describes, but not in the frontier models or on Arena, and footer links run the other way.</> },
     { id: "RQ5", status: "untested", question: "Can people in China tell which sites came from Chinese-developed models, and do those sites feel more familiar?", short: <>No data yet. This is what the survey is for. In Arena votes, busier first screens and longer pages won more often.</> },
     { id: "RQ6", status: a11yStatus, question: "Do models differ in the accessibility of the sites they generate?", short: a11yReady ? <>Yes, on automated checks: pages with no WCAG failure range from {percent(a11yModels.at(-1)?.pages_with_no_wcag_failure)} to {percent(a11yModels[0]?.pages_with_no_wcag_failure)} by model. Country does not explain it.</> : <>Automated checks are running on our sites and the Arena sites.</> },
   ];
@@ -176,7 +176,7 @@ export function ArenaLearnings({ pages, tests, holdout, holdoutUnits, promptLang
       {smallestP && <p><strong>Prompt language.</strong> Within each model we compared the Chinese-prompt and English-prompt site of the same type. None of {language.length} local-feature measures differed (smallest p = {smallestP}). With 10 models this test can miss a real effect, so it means no effect was detected, not that there is none.</p>}
     </Question>
 
-    <Question {...q("RQ4")} answer={<>Yes for density among our small local models: their China-developed models produce pages with more elements on the first screen and more text blocks, as the literature describes for Chinese websites. The frontier models and the Arena sites do not show it, and footer links run the other way.</>}
+    <Question {...q("RQ4")} answer={<>Mixed. Among our small local models the answer is yes for density: their China-developed models produce pages with more elements on the first screen and more text blocks, as the literature describes for Chinese websites. The frontier models and the Arena sites do not show it, and footer links run the other way.</>}
       needed={<>More models per country generated under one setup, so that the local, frontier and Arena results can be compared directly.</>}>
       <p><strong>Where the question comes from.</strong> Studies of websites made by people report consistent differences between Chinese and Western sites. A review by Li et al. [1] describes Chinese sites as denser, with more visible items, more animation and lower color saturation, and footer navigation as more common on Western sites. Alexander et al. [4] found more main-menu links on Chinese sites and more hover menus on Australian ones. If AI models have absorbed these conventions, sites from China-developed models should differ from sites from US-developed models in the same directions.</p>
       <p><strong>Do the generated sites show these differences?</strong> We compared China-developed with US-developed models on the matching measures in three datasets: our ten small local models, six current frontier models, and Arena battles (Table 7).</p>
