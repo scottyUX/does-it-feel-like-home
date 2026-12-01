@@ -6,6 +6,8 @@ import type {
   SiteType,
 } from "@/lib/types";
 
+export const contactEmail = "okdogulu@ucsc.edu";
+
 export const copy = {
   en: {
     timedHint: "Please take a little more time to look at the websites.",
@@ -54,11 +56,11 @@ export const copy = {
     enjoyment:
       "Choose which website you enjoy more, or another option if it is difficult to decide.",
     familiarity:
-      "How much does this website look like the websites you use in China?",
+      "How much does each website look like the websites you use in China?",
     familiarityLeft: "Option A",
     familiarityRight: "Option B",
     scale: ["1 Not at all", "2", "3", "4", "5 Very much"],
-    origin: "Which website do you think was made by a Chinese AI model?",
+    origin: "Which website do you think was made by a Chinese AI tool?",
     reason: "What made you decide on your answers for this pair? (Optional)",
     continue: "Continue",
     saving: "Saving",
@@ -73,35 +75,40 @@ export const copy = {
       "There are no right or wrong answers. We are interested in your own opinion.",
       "The study takes about 20 minutes. Please use a laptop or desktop computer. Tablets and phones are not supported.",
       "Your answers are anonymous and will be used for research only.",
-      "Questions? Contact [name, email].",
+      "Questions about the study? Contact Scott Davis (okdogulu@ucsc.edu).",
     ],
     start: "Start",
     studyKicker: "Website comparison study",
     welcomeLead:
-      "Thank you for taking part in this study from the University of California, Santa Cruz.",
+      "Thank you for taking part in this study from the University of California, Santa Cruz. You'll see ",
+    welcomeKeepTogether: "University of California, Santa Cruz.",
+    welcomePairCount: "{count} {pairs} of websites",
     welcomeTask:
-      "You will see {count} {pairs} of websites created by AI tools for users in China. For each pair, you'll look at both websites and answer a few short questions about them.",
-    howTitle: "How it works",
+      " made by AI tools for users in China and answer a few short questions about each pair.",
     howSteps: [
-      "Use the Website A and Website B tabs at the top of the screen to switch between the two websites.",
-      "Look through each website carefully to get a good sense of it.",
-      "Answer the questions at the bottom of the screen.",
+      ["Switch between ", "Website A and Website B", " with the tabs at the top."],
+      ["", "Look through each website", " carefully to get a good sense of it."],
+      ["", "Answer the questions", " at the bottom of the screen."],
     ],
-    opinionNote:
-      "There are no right or wrong answers. We are interested in your own opinion.",
+    opinionNote: "No right or wrong answers",
     detailTime: "About 20 minutes",
-    detailDevice: "Laptop or desktop only (no tablets or phones)",
+    detailDevice: "Laptop or desktop only",
     detailAnonymous: "Anonymous, for research only",
-    tourNote: "Next, a short tour will show you how the study works.",
-    contact: "Questions? Contact [name, email].",
+    continueToTour: "Continue to tour",
+    contact: ["Questions about the study? Contact Scott Davis (", ")."],
     tourSkip: "Skip",
     tourNext: "Next",
-    tourBack: "Back",
+    back: "Back",
     tourStart: "Start",
+    showHelp: "Show help",
+    fullScreen: "Full screen",
+    exitFullScreen: "Exit full screen",
+    siteTabs: "Websites",
+    tourLabel: "Quick tour",
     tourSteps: [
       {
         title: "Switch between the two websites",
-        copy: "Each pair has two websites, A and B. Use these tabs to switch between them, and look at both before you answer.",
+        copy: ["Use these tabs to switch between ", " and ", ". Look at both before you answer."],
       },
       {
         title: "Explore each website",
@@ -109,12 +116,11 @@ export const copy = {
       },
       {
         title: "Answer here",
-        copy: "Answer a few short questions about each pair. The answers open once you've looked at both websites.",
+        copy: "Answer a few short questions about each pair. You can answer once you've looked at both websites.",
       },
     ],
-    lookThenAnswer: "Look at both websites, then answer the questions below.",
     questionOf: (index: number) => `Question ${index} of 3`,
-    tourCount: (index: number) => `Quick tour · ${index} of 3`,
+    tourCount: (index: number, total: number) => `Step ${index} of ${total}`,
     enjoyQuestion: "Which website do you enjoy more?",
     enjoyHelp:
       "Look at both websites using the Website A and Website B tabs at the top of the screen, then choose one answer below.",
@@ -133,7 +139,8 @@ export const copy = {
       "Look at both websites again if you need to, then choose one answer.",
     cantDecide: "Can't decide",
     lockedHint: "Please open both Website A and Website B first.",
-    reasonsEyebrow: "Your reasons (optional)",
+    reasonsEyebrow: "Your reasons",
+    reasonsOptional: "(optional)",
     reasonsTitle: "Why did you choose these answers?",
     reasonsHelp: "Choose any that apply.",
     reasonsNote: "Anything else you'd like to add?",
@@ -150,19 +157,20 @@ export const copy = {
       { id: "feel", label: "Overall feel" },
       { id: "other", label: "Other" },
     ] as { id: ReasonTag; label: string }[],
-    backgroundKicker: "Final step",
+    backgroundKicker: "Last step",
     backgroundHelp:
       "Almost done. These questions help us understand the results.",
     optional: "Optional",
     requiredStatus: "Answer all required questions to continue.",
+    backgroundRequired: "Please answer this question.",
+    backgroundMissing: (count: number) =>
+      count === 1 ? "1 question still needs an answer." : `${count} questions still need an answer.`,
     readyStatus: "All required questions are answered.",
     submit: "Submit",
-    thanksKicker: "Study complete",
     thanksTitle: "Thank you!",
     thanksBody:
       "Your answers have been saved. We appreciate the time you spent on this study.",
     thanksClose: "You can now close this window.",
-    thanksContact: "Questions about the study? Contact [name, email].",
     specify: "Please specify",
     describeGender: "Please describe your gender",
     thanks: "Thank you. Your answers have been recorded.",
@@ -217,11 +225,11 @@ export const copy = {
     neither: "两个都不好",
     tooDifferent: "差别太大，无法比较",
     enjoyment: "请选择您更喜欢的网站；如果难以决定，请选择其他选项。",
-    familiarity: "这个网站和您在中国使用的网站有多像？",
+    familiarity: "每个网站和您在中国使用的网站有多像？",
     familiarityLeft: "选项 A",
     familiarityRight: "选项 B",
     scale: ["1 完全不像", "2", "3", "4", "5 非常像"],
-    origin: "您认为哪个网站是由中国人工智能模型制作的？",
+    origin: "您认为哪个网站是由中国的AI工具制作的？",
     reason: "您对这一组网站做出以上选择的原因是什么？（可选）",
     continue: "继续",
     saving: "正在保存",
@@ -236,33 +244,38 @@ export const copy = {
       "答案没有对错之分，我们只想了解您自己的看法。",
       "本研究大约需要 20 分钟。请使用笔记本电脑或台式电脑参加，不支持平板电脑和手机。",
       "您的回答是匿名的，仅用于研究。",
-      "如有疑问，请联系 [姓名，邮箱]。",
+      "如对本研究有任何疑问，请联系 Scott Davis（okdogulu@ucsc.edu）。",
     ],
     start: "开始",
     studyKicker: "网站比较研究",
-    welcomeLead: "感谢您参加加州大学圣克鲁兹分校（UC Santa Cruz）的这项研究。",
-    welcomeTask:
-      "您将看到 {count} 组由人工智能工具为中国用户制作的网站。对于每一组网站，请查看两个网站，然后回答几个简短的问题。",
-    howTitle: "使用方法",
+    welcomeLead: "感谢您参加加州大学圣克鲁兹分校（UC Santa Cruz）的这项研究。您将看到 ",
+    welcomeKeepTogether: "加州大学圣克鲁兹分校",
+    welcomePairCount: "{count} 组网站",
+    welcomeTask: "。这些网站由人工智能工具为中国用户制作，您将回答几个关于每组网站的简短问题。",
     howSteps: [
-      "使用屏幕上方的“网站 A”和“网站 B”标签在两个网站之间切换。",
-      "仔细浏览每个网站，对它有充分的了解。",
-      "在屏幕下方回答问题。",
+      ["使用屏幕上方的标签在", "网站 A 和网站 B", "之间切换。"],
+      ["", "仔细浏览每个网站", "，对它有充分的了解。"],
+      ["在屏幕下方", "回答问题", "。"],
     ],
-    opinionNote: "答案没有对错之分，我们只想了解您自己的看法。",
+    opinionNote: "答案没有对错之分",
     detailTime: "大约 20 分钟",
-    detailDevice: "仅限笔记本电脑或台式电脑（不支持平板和手机）",
+    detailDevice: "仅限笔记本电脑或台式电脑",
     detailAnonymous: "匿名，仅用于研究",
-    tourNote: "接下来，一段简短导览会说明本研究使用方法。",
-    contact: "如有疑问，请联系 [姓名，邮箱]。",
+    continueToTour: "继续观看导览",
+    contact: ["如对本研究有任何疑问，请联系 Scott Davis（", "）。"],
     tourSkip: "跳过",
     tourNext: "下一步",
-    tourBack: "上一步",
+    back: "上一步",
     tourStart: "开始",
+    showHelp: "显示帮助",
+    fullScreen: "全屏",
+    exitFullScreen: "退出全屏",
+    siteTabs: "网站",
+    tourLabel: "简短导览",
     tourSteps: [
       {
         title: "在两个网站之间切换",
-        copy: "每组有两个网站：A 和 B。使用这些标签在两个网站之间切换，请先查看两个网站再作答。",
+        copy: ["使用这些标签在", "和", "之间切换。请先查看两个网站，再回答问题。"],
       },
       {
         title: "浏览每个网站",
@@ -273,9 +286,8 @@ export const copy = {
         copy: "每组网站有几个简短的问题。查看两个网站后，即可选择答案。",
       },
     ],
-    lookThenAnswer: "请查看两个网站，然后回答下方的问题。",
     questionOf: (index: number) => `第 ${index} 题，共 3 题`,
-    tourCount: (index: number) => `简短导览 · ${index} / 3`,
+    tourCount: (index: number, total: number) => `第 ${index} 步，共 ${total} 步`,
     enjoyQuestion: "您更喜欢哪个网站？",
     enjoyHelp:
       "请使用屏幕上方的“网站 A”和“网站 B”标签查看两个网站，然后在下方选择一个答案。",
@@ -292,7 +304,8 @@ export const copy = {
     originHelp: "如有需要，可以再次查看两个网站，然后选择一个答案。",
     cantDecide: "无法判断",
     lockedHint: "请先打开网站 A 和网站 B。",
-    reasonsEyebrow: "您的理由（可选）",
+    reasonsEyebrow: "您的理由",
+    reasonsOptional: "（可选）",
     reasonsTitle: "您为什么这样选择？",
     reasonsHelp: "可多选。",
     reasonsNote: "还有其他想补充的吗？",
@@ -313,13 +326,13 @@ export const copy = {
     backgroundHelp: "快完成了。这些问题将帮助我们理解研究结果。",
     optional: "可选",
     requiredStatus: "请回答所有必答问题后继续。",
+    backgroundRequired: "请回答此问题。",
+    backgroundMissing: (count: number) => `还有 ${count} 个问题未回答。`,
     readyStatus: "必填问题已全部回答。",
     submit: "提交",
-    thanksKicker: "研究完成",
     thanksTitle: "感谢您的参与！",
     thanksBody: "您的回答已保存。感谢您抽出时间参加本研究。",
     thanksClose: "现在您可以关闭此窗口。",
-    thanksContact: "如对本研究有任何疑问，请联系 [姓名，邮箱]。",
     specify: "请注明",
     describeGender: "请描述您的性别",
     thanks: "谢谢。你的回答已记录。",
@@ -369,11 +382,11 @@ export const reasonPrompts = (
         ? ["您无法判断。", "是什么让您难以判断？"]
         : origin === "left"
           ? [
-              "您认为网站 A 是由中国人工智能模型制作的。",
+              "您认为网站 A 是由中国的AI工具制作的。",
               "是什么让您这样认为？",
             ]
           : [
-              "您认为网站 B 是由中国人工智能模型制作的。",
+              "您认为网站 B 是由中国的AI工具制作的。",
               "是什么让您这样认为？",
             ];
     return [
@@ -431,11 +444,11 @@ export const reasonPrompts = (
       ? ["You couldn't decide.", "What made it hard to tell?"]
       : origin === "left"
         ? [
-            "You think Website A was made by a Chinese AI model.",
+            "You think Website A was made by a Chinese AI tool.",
             "What made you think so?",
           ]
         : [
-            "You think Website B was made by a Chinese AI model.",
+            "You think Website B was made by a Chinese AI tool.",
             "What made you think so?",
           ];
   return [

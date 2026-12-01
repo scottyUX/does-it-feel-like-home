@@ -2,6 +2,7 @@
 
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import {
   backgroundIsValid,
@@ -15,6 +16,7 @@ import {
   forgetSession,
   saveBackground,
   savePair,
+  updateStudyLanguage,
 } from "@/lib/session";
 import {
   REASON_TAGS,
@@ -81,6 +83,19 @@ export const createSession = async (
   });
   if (result.error === "not_ready") return { error: copy[locale].notReady };
   if (result.error === "store") return { error: copy[locale].storeUnavailable };
+  redirect("/intro");
+};
+
+export const changeStudyLanguage = async (locale: Locale) => {
+  if (locale !== "en" && locale !== "zh") return { error: copy.en.notReady };
+  let updated: boolean;
+  try {
+    updated = await updateStudyLanguage(locale);
+  } catch {
+    return { error: copy[locale].storeUnavailable };
+  }
+  if (!updated) redirect("/");
+  revalidatePath("/intro");
   redirect("/intro");
 };
 

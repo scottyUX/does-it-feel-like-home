@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { getSql } from "@/lib/db";
 import { readSessionId, readVisit } from "@/lib/session";
+import { isStudyRequestSameOrigin } from "@/lib/study-origin";
 import { sanitizeDraft } from "@/lib/study-state";
 
 export async function GET() {
@@ -21,7 +22,7 @@ export async function GET() {
   });
 }
 export async function POST(request: NextRequest) {
-  if (request.headers.get("origin") !== request.nextUrl.origin)
+  if (!isStudyRequestSameOrigin(request))
     return new Response(null, { status: 403 });
   const id = await readSessionId();
   const sql = getSql();

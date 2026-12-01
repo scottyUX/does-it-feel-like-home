@@ -4,10 +4,10 @@ import { StudyShell } from "@/components/study-shell";
 import { useEffect, useRef, useState } from "react";
 import { submitBackground } from "@/lib/actions";
 import {
-  backgroundIsComplete,
   backgroundQuestions,
   GENDER_SELF_DESCRIBE,
   GENDER_UNDISCLOSED,
+  incompleteBackgroundQuestions,
   normalizeGender,
   toggleGender,
   type BackgroundAnswers,
@@ -43,7 +43,7 @@ export const BackgroundForm = ({ locale, sessionId }: BackgroundFormProps) => {
   const [answers, setAnswers] = useState<BackgroundAnswers>(emptyAnswers);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
-  const [missing, setMissing] = useState<string | null>(null);
+  const [showValidation, setShowValidation] = useState(false);
   const [restored, setRestored] = useState(false);
   const latest = useRef(answers);
   const storageKey = `diflh:background:${sessionId}`;
@@ -115,10 +115,10 @@ export const BackgroundForm = ({ locale, sessionId }: BackgroundFormProps) => {
       window.removeEventListener("beforeunload", leave);
     };
   }, [restored, storageKey]);
-  const ready = backgroundIsComplete(locale, answers);
+  const incomplete = incompleteBackgroundQuestions(locale, answers);
+  const ready = incomplete.length === 0;
 
   const handleChange = (key: TextAnswerKey, value: string) => {
-    setMissing(null);
     setAnswers((current) => ({ ...current, [key]: value }));
   };
 
@@ -131,22 +131,14 @@ export const BackgroundForm = ({ locale, sessionId }: BackgroundFormProps) => {
   const handleSubmit = async () => {
     if (pending) return;
     if (!ready) {
-      const question = backgroundQuestions(locale).find(
-        (q) =>
-          !q.optional &&
-          (!answers[q.id] ||
-            (q.specifyKey &&
-              answers[q.id] === "other" &&
-              !answers[q.specifyKey].trim())),
-      );
-      if (question) {
-        setMissing(question.id);
-        const node = document.getElementById(`question-${question.id}`);
-        node?.scrollIntoView({ behavior: "smooth", block: "center" });
-        node
-          ?.querySelector<HTMLElement>("button,input")
-          ?.focus({ preventScroll: true });
-      }
+      setShowValidation(true);
+      const question = incomplete[0];
+      const node = document.getElementById(`question-${question.id}`);
+      const selector = question.specifyKey && answers[question.id] === "other"
+        ? ".other-input"
+        : "button";
+      node?.scrollIntoView({ behavior: "smooth", block: "center" });
+      node?.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
       return;
     }
     setPending(true);
@@ -170,9 +162,12 @@ export const BackgroundForm = ({ locale, sessionId }: BackgroundFormProps) => {
           <div className="background-questions">
             {backgroundQuestions(locale).map((question, index) => {
               const titleId = `${question.id}-title`;
+              const errorId = `${question.id}-error`;
+              const invalid =
+                showValidation && incomplete.some((item) => item.id === question.id);
               return (
                 <section
-                  className={`background-question${missing === question.id ? " is-missing" : ""}`}
+                  className={`background-question${invalid ? " is-missing" : ""}`}
                   id={`question-${question.id}`}
                   key={question.id}
                 >
@@ -189,6 +184,8 @@ export const BackgroundForm = ({ locale, sessionId }: BackgroundFormProps) => {
                     className="background-options"
                     role={question.multiple ? "group" : "radiogroup"}
                     aria-labelledby={titleId}
+                    aria-describedby={invalid ? errorId : undefined}
+                    aria-invalid={invalid || undefined}
                   >
                     {question.options.map((option) => {
                       if (question.multiple) {
@@ -252,12 +249,20 @@ export const BackgroundForm = ({ locale, sessionId }: BackgroundFormProps) => {
                       className="other-input"
                       id={`${question.id}-specify`}
                       aria-label={text.specify}
+                      aria-invalid={invalid || undefined}
+                      aria-describedby={invalid ? errorId : undefined}
                       placeholder={text.specify}
                       value={answers[question.specifyKey]}
                       onChange={(event) =>
                         handleChange(question.specifyKey!, event.target.value)
                       }
                     />
+                  ) : null}
+                  {invalid ? (
+                    <p id={errorId} className="background-validation">
+                      <span aria-hidden="true">!</span>
+                      {text.backgroundRequired}
+                    </p>
                   ) : null}
                 </section>
               );
@@ -269,12 +274,17 @@ export const BackgroundForm = ({ locale, sessionId }: BackgroundFormProps) => {
             </p>
           ) : null}
           <div className="background-submit">
-            <span>{ready ? text.readyStatus : text.requiredStatus}</span>
+            <span className={showValidation && !ready ? "is-missing" : undefined} aria-live="polite">
+              {ready
+                ? text.readyStatus
+                : showValidation
+                  ? text.backgroundMissing(incomplete.length)
+                  : text.requiredStatus}
+            </span>
             <button
               type="button"
               className="next-button"
               disabled={!restored || pending}
-              aria-disabled={!ready || pending}
               onClick={handleSubmit}
             >
               {pending ? text.saving : text.submit}{" "}
