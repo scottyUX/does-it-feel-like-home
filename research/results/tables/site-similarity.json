@@ -1,0 +1,158 @@
+{
+  "method_version": "spatial-edges-rgb-hist-v1",
+  "results": [
+    {
+      "dataset": "ours",
+      "language": "zh",
+      "candidate_pairs": 432,
+      "sites": 98,
+      "layout": {
+        "count": 432,
+        "mean": 0.4119254249180923,
+        "median": 0.41462202239432105,
+        "q25": 0.3012295472549051,
+        "q75": 0.5123065827553737
+      },
+      "color": {
+        "count": 432,
+        "mean": 0.665619212962963,
+        "median": 0.6844609375,
+        "q25": 0.5161640625000001,
+        "q75": 0.825828125
+      }
+    },
+    {
+      "dataset": "arena",
+      "language": "zh",
+      "candidate_pairs": 101,
+      "sites": 190,
+      "layout": {
+        "count": 95,
+        "mean": 0.4322110524263852,
+        "median": 0.3867377382349382,
+        "q25": 0.24083259921449918,
+        "q75": 0.5590777753576235
+      },
+      "color": {
+        "count": 95,
+        "mean": 0.6463004934210526,
+        "median": 0.786,
+        "q25": 0.39887500000000004,
+        "q75": 0.946140625
+      }
+    },
+    {
+      "dataset": "ours",
+      "language": "en",
+      "candidate_pairs": 450,
+      "sites": 100,
+      "layout": {
+        "count": 450,
+        "mean": 0.3812442027111146,
+        "median": 0.3825207387910956,
+        "q25": 0.2525768673471984,
+        "q75": 0.5005728354968983
+      },
+      "color": {
+        "count": 450,
+        "mean": 0.6595962152777778,
+        "median": 0.6725625000000001,
+        "q25": 0.47134375000000006,
+        "q75": 0.83642578125
+      }
+    },
+    {
+      "dataset": "arena",
+      "language": "en",
+      "candidate_pairs": 101,
+      "sites": 190,
+      "layout": {
+        "count": 95,
+        "mean": 0.532626018118417,
+        "median": 0.506961344980438,
+        "q25": 0.3362235231723686,
+        "q75": 0.7458184222346751
+      },
+      "color": {
+        "count": 95,
+        "mean": 0.7122939144736843,
+        "median": 0.91309375,
+        "q25": 0.4966171875,
+        "q75": 0.967171875
+      }
+    }
+  ],
+  "missing_screenshot_count": 0,
+  "missing_screenshots": [],
+  "blank_screenshot_count": 17,
+  "blank_screenshots": [
+    [
+      "arena",
+      "019f3793-ba4e-7ad2-a3c3-1a3fb71db79e-a"
+    ],
+    [
+      "arena",
+      "019f3793-ba4e-7ad2-a3c3-1a3fb71db79e-b"
+    ],
+    [
+      "arena",
+      "019f389e-db5e-74f4-8702-a3db16ab1b7e-b"
+    ],
+    [
+      "arena",
+      "019f3acd-a4fd-73b9-919a-d2498386723c-a"
+    ],
+    [
+      "arena",
+      "019f45a3-207c-7428-b1bc-bbfbcb021bb3-a"
+    ],
+    [
+      "arena",
+      "019f45a3-207c-7428-b1bc-bbfbcb021bb3-b"
+    ],
+    [
+      "arena",
+      "019f4f0d-c9db-71dd-89bd-7d53077abb0d-a"
+    ],
+    [
+      "arena",
+      "019f5069-5558-747c-8cc9-c04d8fe09537-b"
+    ],
+    [
+      "arena",
+      "019f6a6c-52ea-7539-9ef6-24bed8798187-b"
+    ],
+    [
+      "arena",
+      "019f75a0-6b22-784f-bf08-5fdd283c2a33-a"
+    ],
+    [
+      "arena",
+      "019f75a0-6b22-784f-bf08-5fdd283c2a33-b"
+    ],
+    [
+      "arena",
+      "019f8572-d9d7-7482-ad85-e355742af70a-a"
+    ],
+    [
+      "arena",
+      "019f8572-d9d7-7482-ad85-e355742af70a-b"
+    ],
+    [
+      "arena",
+      "019f9afc-1b4e-7ae0-a356-8540277dcaa4-b"
+    ],
+    [
+      "arena",
+      "019fa60c-4472-7636-8b23-36937ecce037-a"
+    ],
+    [
+      "arena",
+      "019fa60c-4472-7636-8b23-36937ecce037-b"
+    ],
+    [
+      "arena",
+      "019fb6b1-ad30-75cd-8c9a-036544ffba3b-b"
+    ]
+  ]
+}

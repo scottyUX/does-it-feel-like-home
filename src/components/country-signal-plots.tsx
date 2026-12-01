@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import { ArenaResearchIndicator } from "@/components/arena-research-indicator";
 
 export type SignalPage = { model: string; lab: string; origin: "China" | "US"; site: string; type: string; prompt: string; won?: boolean; values: Record<string, number | null> };
 type RowBy = "model" | "lab";
 
-type Signal = { key: string; label: string; unit: string; phone?: string; share?: boolean };
+export type Signal = { key: string; label: string; unit: string; phone?: string; share?: boolean };
 const signals: Signal[] = [
   { key: "visible_elements_first_screen", label: "Elements on the first screen", unit: "elements" },
   { key: "footer_links", label: "Footer links", unit: "links" },
@@ -26,7 +27,7 @@ const mean = (values: number[]) => values.length ? values.reduce((sum, value) =>
 const niceStep = (max: number) => { const raw = max / 4, power = 10 ** Math.floor(Math.log10(raw || 1)); return [1, 2, 2.5, 5, 10].map((m) => m * power).find((step) => step >= raw) ?? raw; };
 const jitter = (seed: string) => { let h = 0; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) | 0; return ((h >>> 0) % 1000) / 1000 - 0.5; };
 
-function SignalPlot({ signal, rank, pages, rowBy }: { signal: Signal; rank: number; pages: SignalPage[]; rowBy: RowBy }) {
+export function SignalPlot({ signal, rank, pages, rowBy }: { signal: Signal; rank?: number; pages: SignalPage[]; rowBy: RowBy }) {
   const [hover, setHover] = useState<string | null>(null);
   const unit = rowBy === "lab" ? "Lab" : "Model";
   const format = (value: number) => signal.share ? `${Math.round(value * 100)}%` : value < 20 && !Number.isInteger(value) ? value.toFixed(1) : Math.round(value).toLocaleString();
@@ -39,6 +40,7 @@ function SignalPlot({ signal, rank, pages, rowBy }: { signal: Signal; rank: numb
     return { origin, title: `${origin === "China" ? "Chinese" : "US"} ${rowBy === "lab" ? "labs" : "models"}`, rows, mean: mean(rows.map((item) => item.mean)), phone: signal.phone ? mean(rows.map((item) => item.phone ?? 0)) : undefined };
   });
   const [china, us] = groups;
+  const allValues = pages.flatMap((page) => page.values[signal.key] == null ? [] : [page.values[signal.key]!]);
   const agree = china.rows.reduce((n, c) => n + us.rows.filter((u) => c.mean > u.mean).length, 0);
   const max = signal.share ? 1 : Math.max(1, ...pages.flatMap((page) => page.values[signal.key] ?? []));
   const step = signal.share ? 0.25 : niceStep(max), top = Math.ceil(max / step) * step;
@@ -47,11 +49,12 @@ function SignalPlot({ signal, rank, pages, rowBy }: { signal: Signal; rank: numb
   const promptName = (prompt: string) => prompt === "zh" ? "Chinese prompt" : "English prompt";
   return <section className="signal-plot" aria-label={signal.label}>
     <header className="signal-plot-heading">
-      <span className="signal-rank">{rank}</span>
-      <div><h2>{signal.label}</h2><p>{signal.share ? `Share of each ${unit.toLowerCase()}'s sites that show a price in yuan.` : `Per site, in ${signal.unit}.`}{signal.phone && ` On a phone: Chinese ${format(china.phone!)} vs US ${format(us.phone!)} screens.`}</p></div>
+      {rank !== undefined && <span className="signal-rank">{rank}</span>}
+      <div><h2>{signal.label}</h2><ArenaResearchIndicator measure={signal.key} /><p>{signal.share ? `Share of each ${unit.toLowerCase()}'s sites with this feature.` : `Per site, in ${signal.unit}.`}{signal.phone && ` On a phone: Chinese ${format(china.phone!)} vs US ${format(us.phone!)} screens.`}</p></div>
       <dl className="signal-stats">
-        <div><dt>Chinese {rowBy}s</dt><dd>{format(china.mean)}</dd></div>
-        <div><dt>US {rowBy}s</dt><dd>{format(us.mean)}</dd></div>
+        <div><dt>All sites (n={allValues.length}, site-weighted)</dt><dd>{allValues.length ? format(mean(allValues)) : "—"}</dd></div>
+        <div><dt>Chinese {rowBy}s</dt><dd>{china.rows.length ? format(china.mean) : "—"}</dd></div>
+        <div><dt>US {rowBy}s</dt><dd>{us.rows.length ? format(us.mean) : "—"}</dd></div>
         <div><dt>{unit} pairs agreeing</dt><dd>{agree} / {china.rows.length * us.rows.length}</dd></div>
       </dl>
     </header>

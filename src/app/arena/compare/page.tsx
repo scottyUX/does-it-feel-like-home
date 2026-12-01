@@ -2,27 +2,38 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { type SimilarityData } from "@/components/arena-similarity";
 import { ArenaDatasetComparison, type ComparisonRow } from "@/components/arena-dataset-comparison";
 import { ArenaPreference, type ArenaPreferenceData } from "@/components/arena-preference";
 import { CountrySignalPlots, type SignalPage } from "@/components/country-signal-plots";
 import { ModelsCard } from "@/components/models-card";
-import { measureGroups, measureNotes } from "@/lib/arena/study-measures";
+import { ArenaLearnings } from "@/components/arena-learnings";
+import { ArenaMeasureList } from "@/components/arena-measure-list";
+import { measureGroups } from "@/lib/arena/study-measures";
 import "../research.css";
 
 export const instant = false;
 
-const fiveSignals = new Set(["visible_elements_first_screen", "footer_links", "visible_links", "page_screens", "price_in_yuan"]);
 // Both written by research/analysis/export_country_signals.py.
 const sources = { ours: "research/results/new-labs/country-signals.json", arena: "research/results/tables/arena-country-signals.json" };
-const tabs = [{ key: "ours", label: "Our generated sites" }, { key: "arena", label: "Arena WebDev" }, { key: "comparison", label: "Arena vs our study" }] as const;
+const tabs = [{ key: "ours", label: "Our generated sites" }, { key: "arena", label: "Arena WebDev" }, { key: "comparison", label: "Arena vs our study" }, { key: "learned", label: "What we learned" }] as const;
 
 export default async function ComparePage({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
   if (process.env.NODE_ENV !== "development") notFound();
   const selected = (await searchParams).data;
-  const tab = selected === "arena" ? "arena" : selected === "comparison" ? "comparison" : "ours";
+  const tab = selected === "arena" ? "arena" : selected === "comparison" ? "comparison" : selected === "learned" ? "learned" : "ours";
+  if (tab === "learned") {
+    const [pages, study, tests] = await Promise.all([
+      readFile(path.join(process.cwd(), sources.ours), "utf8").then((value) => JSON.parse(value) as SignalPage[]).catch(() => [] as SignalPage[]),
+      readFile(path.join(process.cwd(), "research/results/study/pages.json"), "utf8").then((value) => JSON.parse(value)).catch(() => []),
+      readFile(path.join(process.cwd(), "research/results/tables/new-labs/lab_country_tests.csv"), "utf8").catch(() => ""),
+    ]);
+    return <main className="arena-dashboard arena-compare-page"><Link href="/arena" className="arena-compare-back">← Back</Link><div className="arena-compare-heading"><p className="arena-eyebrow">RESEARCH NOTES</p><h1>What we’ve learned so far</h1><p>Early observations from our generated websites and Arena.</p></div><nav className="data-tabs" aria-label="Data set">{tabs.map((item) => <Link key={item.key} href={item.key === "ours" ? "/arena/compare" : `/arena/compare?data=${item.key}`} aria-current={item.key === tab ? "page" : undefined}>{item.label}</Link>)}</nav><ArenaLearnings pages={pages} study={study} tests={tests} /></main>;
+  }
   if (tab === "comparison") {
     const rows = await readFile(path.join(process.cwd(), "research/results/tables/dataset-comparison.json"), "utf8").then((value) => JSON.parse(value) as ComparisonRow[]).catch(() => [] as ComparisonRow[]);
-    return <main className="arena-dashboard arena-compare-page"><Link href="/arena" className="arena-compare-back">← Back to Arena</Link><div className="arena-compare-heading"><p className="arena-eyebrow">EXPLORATORY ANALYSIS</p><h1>Arena vs our study</h1><p>Compare paired design signals across two datasets.</p></div><nav className="data-tabs" aria-label="Data set">{tabs.map((item) => <Link key={item.key} href={item.key === "ours" ? "/arena/compare" : `/arena/compare?data=${item.key}`} aria-current={item.key === tab ? "page" : undefined}>{item.label}</Link>)}</nav>{rows.length ? <ArenaDatasetComparison rows={rows} /> : <p>Comparison data unavailable. Run <code>python3 research/analysis/export_dataset_comparison.py</code>.</p>}</main>;
+    const similarity = await readFile(path.join(process.cwd(), "research/results/tables/site-similarity.json"), "utf8").then((value) => JSON.parse(value) as SimilarityData).catch(() => null);
+    return <main className="arena-dashboard arena-compare-page"><Link href="/arena" className="arena-compare-back">← Back</Link><div className="arena-compare-heading"><p className="arena-eyebrow">EXPLORATORY ANALYSIS</p><h1>Arena vs our study</h1><p>Compare paired design signals across two datasets.</p></div><nav className="data-tabs" aria-label="Data set">{tabs.map((item) => <Link key={item.key} href={item.key === "ours" ? "/arena/compare" : `/arena/compare?data=${item.key}`} aria-current={item.key === tab ? "page" : undefined}>{item.label}</Link>)}</nav>{rows.length ? <ArenaDatasetComparison rows={rows} similarity={similarity} /> : <p>Comparison data unavailable. Run <code>python3 research/analysis/export_dataset_comparison.py</code>.</p>}</main>;
   }
   const pages = await readFile(path.join(process.cwd(), sources[tab]), "utf8")
     .then((value) => JSON.parse(value) as SignalPage[]).catch(() => [] as SignalPage[]);
@@ -46,7 +57,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
     measures,
   ];
   return <main className="arena-dashboard arena-compare-page">
-    <Link href="/arena" className="arena-compare-back">← Back to Arena</Link>
+    <Link href="/arena" className="arena-compare-back">← Back</Link>
     <div className="arena-compare-heading"><p className="arena-eyebrow">EXPLORATORY ANALYSIS</p><h1>{tab === "ours" ? "Five signals that separate Chinese and US models" : "Do the five signals show up on Arena?"}</h1><p>{tab === "ours"
       ? `${pages.length} home pages from ${distinct("model")} local models, each asked for ${distinct("type")} site types with a Chinese and an English prompt.`
       : `${pages.length} sites from Arena WebDev battles between a US and a Chinese model, July 2026.`}</p></div>
@@ -59,14 +70,6 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
       ? <>Exploratory · These five came out on top of 40 measures after we looked at the data, so they are hypotheses, not findings (exact model-level p 0.010 to 0.024 each, q = 0.11 after correcting for 40 measures). &ldquo;Model pairs agreeing&rdquo; counts how many of the 24 Chinese–US model pairs have the Chinese model higher. A pre-registered test on new labs is pending.</>
       : <>A second look · The five signals were picked on our own sites; this tab shows the same measures on Arena, where they were not chosen. Arena sites start from a shared starter template, and voters and prompts are self-selected. Rows are labs because most of the {distinct("model")} models have only a few sites; &ldquo;Lab pairs agreeing&rdquo; counts the Chinese–US lab pairs with the Chinese lab higher.</>}</div>
     {pages.length ? <CountrySignalPlots key={tab} pages={pages} rowBy={tab === "arena" ? "lab" : "model"} /> : <p className="arena-empty">No data. Run <code>python research/analysis/export_country_signals.py</code> from the repo root.</p>}
-    <section className="measure-list">
-      <h2>All 40 measures and how they are calculated</h2>
-      <ul>{measureNotes.map((note) => <li key={note}>{note}</li>)}</ul>
-      {measureGroups.map((group) => <div className="arena-table-wrap" key={group.name}><table>
-        <caption>{group.name}</caption>
-        <thead><tr><th>Measure</th><th>How it is calculated</th></tr></thead>
-        <tbody>{group.measures.map((measure) => <tr key={measure.key}><td><strong>{measure.label}</strong>{fiveSignals.has(measure.key) && <span className="measure-tag">One of the five</span>}<small><code>{measure.key}</code></small></td><td>{measure.calculation}</td></tr>)}</tbody>
-      </table></div>)}
-    </section>
+    <ArenaMeasureList pages={pages} rowBy={tab === "arena" ? "lab" : "model"} />
   </main>;
 }

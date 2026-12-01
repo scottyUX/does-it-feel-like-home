@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ArenaDatasetNav } from "@/components/arena-dataset-nav";
 import { ArenaPairList } from "@/components/arena-pair-list";
 import "./research.css";
 import type { ScoreFile } from "@/components/arena-pair-list";
@@ -45,15 +46,17 @@ async function loadPilot(): Promise<{ report: Report; pairs: Pair[]; scores: Sco
 export default async function ArenaPage() {
   if (process.env.NODE_ENV !== "development") notFound();
   const pilot = await loadPilot();
-  const unmapped = pilot ? Object.entries(pilot.report.unmapped_models).sort((left, right) => right[1] - left[1]) : [];
 
   return (
     <main className="arena-dashboard">
+      <ArenaDatasetNav active="arena" />
       <section aria-label="Dataset selection">
-        <div className="arena-section-heading"><p className="arena-eyebrow">DATASET SELECTION</p></div>
+        <div className="arena-section-heading"><div><p className="arena-eyebrow">DATASET SELECTION</p><p className="arena-dataset-source">Source: <a href="https://huggingface.co/datasets/lmarena-ai/arena-webdev-preferences" target="_blank" rel="noreferrer">Arena WebDev Preferences on Hugging Face ↗</a></p></div></div>
         <div className="arena-stats">
-          {[ ["Dataset rows", pilot?.report.total_rows], ["Eligible pairs", pilot?.report.eligible_pairs], ["Selected pairs", pilot?.report.selected_pairs], ["Unmapped models", pilot ? unmapped.length : undefined] ].map(([label, value]) => (
-            <div className="arena-card" key={String(label)}><span>{label}</span><strong>{value === undefined ? "—" : Number(value).toLocaleString()}</strong></div>
+          {[ { label: "Dataset rows", value: pilot?.report.total_rows, description: "Each row is one Arena battle: a shared prompt, two model outputs and a vote." },
+             { label: "Eligible pairs", value: pilot?.report.eligible_pairs, description: "Chinese-language prompts with a valid vote and one US-developed and one China-developed model in our provisional mapping." },
+             { label: "Selected pairs", value: pilot?.report.selected_pairs, description: "A random pilot sample chosen from eligible pairs to test the review and rendering workflow. The original selection was not score-matched." } ].map(({ label, value, description }) => (
+            <div className="arena-card arena-dataset-card" key={label}><span>{label}</span><strong>{value === undefined ? "—" : Number(value).toLocaleString()}</strong><p>{description}</p></div>
           ))}
         </div>
         {!pilot && <div className="arena-empty"><h3>No pilot results yet</h3><p>Create and review a model-origin mapping, then run the selection command in <code>arena/README.md</code>. Results placed in <code>arena-data/pilot</code> will appear here.</p></div>}
