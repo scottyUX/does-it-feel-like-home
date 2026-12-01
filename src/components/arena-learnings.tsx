@@ -106,7 +106,7 @@ export function ArenaLearnings({ pages, study, tests, holdout, holdoutUnits, pro
       <p className="paper-warning">All results are exploratory. They come from six labs, two of them in China, and are not conclusions about people, cultures or all AI models.</p>
     </section>
 
-    <nav className="paper-toc" aria-label="Contents"><ol><li><a href="#questions">Research questions</a></li><li><a href="#findings">Findings</a></li><li><a href="#open">Questions these data cannot answer</a></li><li><a href="#method">Data and method</a></li><li><a href="#limits">Limitations</a></li><li><a href="#references">References</a></li></ol></nav>
+    <nav className="paper-toc" aria-label="Contents"><ol><li><a href="#questions">Research questions</a></li><li><a href="#findings">Findings</a></li><li><a href="#method">Data and method</a></li><li><a href="#limits">Limitations</a></li><li><a href="#references">References</a></li></ol></nav>
 
     <section id="questions"><h2><span className="paper-number">1</span>Research questions</h2>
       <p>Six questions organize the project. The status shows how far the current evidence goes for each.</p>
@@ -154,7 +154,7 @@ export function ArenaLearnings({ pages, study, tests, holdout, holdoutUnits, pro
 
     <Question {...q("RQ4")} answer={votes.length ? <>First evidence from Arena votes only. {clearVotes.length ? <>The site with the higher value won more often for: {clearVotes.map((signal) => signal.label.toLowerCase()).join(", ")}.</> : <>No signal clearly predicted the winner.</>}</> : <>Arena vote results are unavailable.</>}
       needed={<>Our own survey, where participants in China compare pairs of our generated sites. Arena voters choose their own prompts and we do not know where they are.</>}>
-      {votes.length > 0 && <><Caption n={6}>How often the site with the higher value won, in {preference?.decided_battles} Arena WebDev battles [3] between a US and a Chinese model with a decided vote.</Caption><div className="paper-table"><table><thead><tr><th>Signal</th><th>Battles where the sites differ</th><th>Higher value won</th><th>p against 50%</th></tr></thead><tbody>{votes.map((signal) => <tr key={signal.key}><td>{signal.label}</td><td>{signal.battles}</td><td>{percent(signal.share)}</td><td>{signal.p < 0.001 ? "< 0.001" : signal.p.toFixed(3)}</td></tr>)}</tbody></table></div>
+      {votes.length > 0 && <><Caption n={6}>How often the site with the higher value won, in {preference?.decided_battles} Arena WebDev battles [2] between a US and a Chinese model with a decided vote.</Caption><div className="paper-table"><table><thead><tr><th>Signal</th><th>Battles where the sites differ</th><th>Higher value won</th><th>p against 50%</th></tr></thead><tbody>{votes.map((signal) => <tr key={signal.key}><td>{signal.label}</td><td>{signal.battles}</td><td>{percent(signal.share)}</td><td>{signal.p < 0.001 ? "< 0.001" : signal.p.toFixed(3)}</td></tr>)}</tbody></table></div>
       <p>Battles reuse the same models, so they are not independent and the p values are optimistic. The five signals were chosen on our own sites, not on Arena.</p></>}
     </Question>
 
@@ -177,19 +177,14 @@ export function ArenaLearnings({ pages, study, tests, holdout, holdoutUnits, pro
     </Question>
     </section>
 
-    <section id="open"><h2><span className="paper-number">3</span>Questions these data cannot answer</h2>
-      <p><strong>Are AI-generated designs becoming more alike?</strong> Boussioux et al. [2] found visual concentration among 73 websites made with one tool. Our similarity scores compare one snapshot of screenshots, so they cannot show a change over time.</p>
-      <p><strong>Does the starting setup change how much models differ?</strong> Our sites are plain HTML, CSS and JavaScript; Arena sites start from a React template. Models, prompts and tasks differ too, so the effect of the setup cannot be separated. A follow-up could run the same models and prompts in both setups.</p>
-    </section>
-
-    <section id="method"><h2><span className="paper-number">4</span>Data and method</h2>
+    <section id="method"><h2><span className="paper-number">3</span>Data and method</h2>
       <p><strong>Generated sites.</strong> Ten open-weight models from six labs (Alibaba and Zhipu in China; Google, Meta, NVIDIA and OpenAI in the US) were run locally. Each was given ten site briefs, such as a bank, a clothing shop and a news site, once in Chinese and once in English, and generated each site once. Two sites did not complete, leaving 198 home pages.</p>
       <p><strong>Measures.</strong> Every page was opened in a headless browser at 1440 by 900 pixels with network access blocked. We recorded 40 properties: page structure (elements, links, navigation, text), first-screen screenshot measures (color, visual complexity) and local features found by keyword (prices in yuan, WeChat, registration lines). The <Link href="/arena/compare">data explorer</Link> lists how each is calculated.</p>
-      <p><strong>Arena sites.</strong> From the public Arena WebDev preference data [3] we took battles between one US-developed and one China-developed model, 102 with Chinese prompts and 102 with English prompts, and rendered both sides of each with the same measures.</p>
+      <p><strong>Arena sites.</strong> From the public Arena WebDev preference data [2] we took battles between one US-developed and one China-developed model, 102 with Chinese prompts and 102 with English prompts, and rendered both sides of each with the same measures.</p>
       <p><strong>Analysis.</strong> Classifiers are logistic regressions on standardized measures. Tests treat the model, not the page, as the unit and use exact permutation tests where the number of models allows. The script behind each number is listed in the <a href={`${repo}/blob/main/research/README.md`} target="_blank" rel="noreferrer">reproduction guide</a>.</p>
     </section>
 
-    <section id="limits"><h2><span className="paper-number">5</span>Limitations</h2>
+    <section id="limits"><h2><span className="paper-number">4</span>Limitations</h2>
       <ul>
         <li>Six labs, two of them in China. Country and lab cannot be separated with so few.</li>
         <li>Each brief was generated once per model, so run-to-run variation is unknown.</li>
@@ -201,10 +196,9 @@ export function ArenaLearnings({ pages, study, tests, holdout, holdoutUnits, pro
       </ul>
     </section>
 
-    <section id="references"><h2><span className="paper-number">6</span>References</h2>
+    <section id="references"><h2><span className="paper-number">5</span>References</h2>
       <ol className="paper-references">
         <li>Li, Karreman and de Jong (2022). Literature review of cross-cultural website design. <a href="https://ris.utwente.nl/ws/files/287498030/10.1109_procomm53155.2022.00023.pdf" target="_blank" rel="noreferrer">IEEE ProComm ↗</a></li>
-        <li>Boussioux and colleagues. Visual concentration in websites created with one AI tool. <a href="https://arxiv.org/abs/2609.38183" target="_blank" rel="noreferrer">arXiv:2609.38183 ↗</a></li>
         <li>LMArena. Arena WebDev Preferences dataset. <a href="https://huggingface.co/datasets/lmarena-ai/arena-webdev-preferences" target="_blank" rel="noreferrer">Hugging Face ↗</a></li>
       </ol>
     </section>
