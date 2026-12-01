@@ -33,7 +33,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
       readFile(path.join(process.cwd(), "research/results/tables/new-labs/prompt_language_local.csv"), "utf8").catch(() => ""),
       readFile(path.join(process.cwd(), "research/results/tables/arena-preference.json"), "utf8").then((value) => JSON.parse(value) as ArenaPreferenceData).catch(() => null),
     ]);
-    return <main className="arena-dashboard arena-compare-page"><Link href="/arena" className="arena-compare-back">← Back</Link><div className="arena-compare-heading"><p className="arena-eyebrow">RESEARCH NOTES</p><h1>What we’ve learned so far</h1><p>Early observations from our generated websites and Arena.</p></div><nav className="data-tabs" aria-label="Data set">{tabs.map((item) => <Link key={item.key} href={item.key === "ours" ? "/arena/compare" : `/arena/compare?data=${item.key}`} aria-current={item.key === tab ? "page" : undefined}>{item.label}</Link>)}</nav><ArenaLearnings pages={pages} study={study} tests={tests} holdout={holdout} holdoutUnits={holdoutUnits} promptLanguage={promptLanguage} preference={preference} /></main>;
+    return <main className="paper-page"><ArenaLearnings pages={pages} study={study} tests={tests} holdout={holdout} holdoutUnits={holdoutUnits} promptLanguage={promptLanguage} preference={preference} /></main>;
   }
   if (tab === "comparison") {
     const rows = await readFile(path.join(process.cwd(), "research/results/tables/dataset-comparison.json"), "utf8").then((value) => JSON.parse(value) as ComparisonRow[]).catch(() => [] as ComparisonRow[]);
