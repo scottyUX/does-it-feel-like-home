@@ -1,0 +1,7 @@
+sites_used,held_out,pages,models,labs,chinese_labs,pages_scored,balanced_accuracy,chinese_pages_correct,us_pages_correct
+All 198 home pages,site type,198,10,6,2,198,0.7675,0.6875,0.8475
+All 198 home pages,model,198,10,6,2,198,0.6521,0.55,0.7542
+All 198 home pages,lab,198,10,6,2,198,0.5865,0.5375,0.6356
+Study sites only (80),site type,80,4,3,1,80,0.9125,0.9,0.925
+Study sites only (80),model,80,4,3,1,80,0.575,0.575,0.575
+Study sites only (80),lab,80,4,3,1,40,nan,nan,0.575
